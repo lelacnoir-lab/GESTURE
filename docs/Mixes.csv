@@ -1,0 +1,131 @@
+﻿ID;Phrase;Violin level;Violin pan;Violin reverb send;Oboe pan;Oboe reverb send
+1;Dark Gate;50;-38;145;31;134
+2;Dark Gate II;50;-17;114;41;129
+3;Rising Threat;50;-39;116;25;140
+4;Rising Threat II;50;-26;127;15;137
+5;Backlight;50;-39;135;20;143
+6;Backlight II;50;-36;109;42;141
+7;Verdict;50;-19;107;47;134
+8;Verdict II;50;-50;100;15;97
+9;Night Hunt;50;-16;149;39;102
+10;Night Hunt II;50;-27;120;30;135
+11;The Trap;50;-11;113;16;125
+12;The Trap II;50;-22;142;44;148
+13;Last Warning;50;-41;117;24;135
+14;Last Warning II;50;-28;113;45;118
+15;Rampart;50;-31;139;35;133
+16;Rampart II;50;-26;119;12;116
+17;Fracture;50;-14;142;20;126
+18;Fracture II;50;-31;123;14;120
+19;Ashes;50;-40;132;17;132
+20;Ashes II;50;-36;138;46;148
+21;Under Strain;50;-46;149;42;143
+22;Under Strain II;50;-24;101;36;111
+23;Rockfall;50;-12;131;20;103
+24;Rockfall II;50;-26;128;39;119
+25;Witness;50;-27;109;14;135
+26;Witness II;50;-31;132;38;120
+27;Face to Face;50;-22;146;28;110
+28;Face to Face II;50;-28;147;50;103
+29;Storm Ahead;50;-37;130;13;149
+30;Storm Ahead II;50;-11;126;19;116
+31;Ultimatum;50;-41;145;25;113
+32;Ultimatum II;50;-40;107;37;98
+33;Iron Gate;50;-37;138;19;138
+34;Iron Gate II;50;-50;110;45;113
+35;Banners High;50;-16;122;20;140
+36;Banners High II;50;-45;143;37;119
+37;Banners High III;50;-10;134;50;137
+38;Crossing;50;-18;141;30;125
+39;Crossing II;50;-49;150;23;137
+40;Crossing III;50;-26;124;18;119
+41;Citadel;50;-49;110;47;99
+42;Citadel II;50;-32;121;40;147
+43;Citadel III;50;-24;144;50;98
+44;Dawn Victory;50;-20;124;33;144
+45;Dawn Victory II;50;-24;135;18;100
+46;Dawn Victory III;50;-15;111;30;110
+47;Grand Ride;50;-29;138;31;107
+48;Grand Ride II;50;-12;133;16;100
+49;Grand Ride III;50;-42;143;23;146
+50;Passage;50;-49;113;18;148
+51;Passage II;50;-41;126;24;119
+52;Passage III;50;-11;114;25;146
+53;March Home;50;-26;129;21;116
+54;March Home II;50;-28;109;20;141
+55;March Home III;50;-27;124;25;145
+56;Hill Fires;50;-46;144;49;111
+57;Hill Fires II;50;-39;138;27;147
+58;Hill Fires III;50;-21;132;26;111
+59;Final Charge;50;-27;108;11;104
+60;Final Charge II;50;-39;131;15;148
+61;Final Charge III;50;-38;100;44;119
+62;Beyond Pass;50;-46;135;37;105
+63;Beyond Pass II;50;-20;116;13;116
+64;Beyond Pass III;50;-44;143;48;112
+65;Coronation;50;-37;129;33;107
+66;Coronation II;50;-40;118;29;100
+67;Coronation III;50;-13;115;46;131
+68;Dusk Letter;50;-50;121;39;130
+69;Dusk Letter II;50;-23;142;40;118
+70;Dusk Letter III;50;-50;109;20;146
+71;Closer;50;-35;114;26;126
+72;Closer II;50;-40;135;23;142
+73;Closer III;50;-50;133;29;113
+74;Far from Ball;50;-47;137;17;142
+75;Far from Ball II;50;-10;125;38;102
+76;Far from Ball III;50;-26;130;10;99
+77;Open Room;50;-50;132;26;146
+78;Open Room II;50;-47;144;18;97
+79;Open Room III;50;-41;120;42;142
+80;Memory;50;-34;124;19;100
+81;Memory II;50;-11;110;47;123
+82;Memory III;50;-33;116;33;131
+83;New Season;50;-26;137;20;111
+84;New Season II;50;-24;118;23;101
+85;New Season III;50;-43;140;28;123
+86;After Rain;50;-13;105;38;118
+87;After Rain II;50;-36;125;32;116
+88;After Rain III;50;-30;148;16;138
+89;The Promise;50;-43;145;25;130
+90;The Promise II;50;-14;139;15;122
+91;The Promise III;50;-49;141;48;106
+92;Soft Words;50;-21;122;50;125
+93;Soft Words II;50;-38;128;30;117
+94;Soft Words III;50;-48;125;12;118
+95;Last Dance;50;-22;125;11;115
+96;Last Dance II;50;-37;134;16;121
+97;Last Dance III;50;-12;122;35;114
+98;Hands Free;50;-34;137;36;141
+99;Hands Free II;50;-31;100;10;117
+100;Hands Free III;50;-12;146;17;108
+101;Soft Steps;50;-16;135;17;100
+102;Before Silence;50;-22;129;11;99
+103;Wall Shadow;50;-22;120;13;132
+104;Low Pulse;50;-19;127;45;114
+105;False Alarm;50;-38;124;37;133
+106;Relay Race;50;-34;134;23;149
+107;Sharp Turn;50;-16;148;13;128
+108;Chase in 7/8;50;-42;118;28;106
+109;Double Pulse;50;-50;102;39;135
+110;Last Hurdle;50;-34;125;47;96
+111;Pizz Waltz;50;-28;117;22;100
+112;Two Part Jig;50;-38;107;25;144
+113;Minuet;50;-34;120;14;148
+114;Light Bourree;50;-28;127;44;143
+115;Court Dance;50;-28;111;14;134
+116;Tag;50;-11;132;29;143
+117;A Wink;50;-25;119;20;130
+118;On Tiptoe;50;-45;117;12;112
+119;Offbeat;50;-17;125;25;148
+120;Small Slip;50;-34;106;38;119
+121;Calm Horizon;50;-46;136;32;145
+122;Morning Light;50;-45;128;45;100
+123;Still Mirror;50;-46;121;47;144
+124;Breath;50;-34;115;24;144
+125;Door Ajar;50;-37;117;10;118
+126;Cloudy Glass;50;-22;109;31;148
+127;Flicker;50;-34;150;32;109
+128;In the Fog;50;-14;103;26;147
+129;Momentum;50;-30;114;47;135
+130;Held Chord;50;-24;108;16;118

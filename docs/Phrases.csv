@@ -1,0 +1,131 @@
+﻿ID;Title;Family;Bars;Meter;Peak voices at 96 BPM with GRIDS 100% (simulation)
+1;Dark Gate;Dramatic;2;4/4;7
+2;Dark Gate II;Dramatic;2;4/4;8
+3;Rising Threat;Dramatic;2;4/4;9
+4;Rising Threat II;Dramatic;2;4/4;9
+5;Backlight;Dramatic;2;4/4;9
+6;Backlight II;Dramatic;2;4/4;7
+7;Verdict;Dramatic;4;4/4;8
+8;Verdict II;Dramatic;2;4/4;9
+9;Night Hunt;Dramatic;2;4/4;8
+10;Night Hunt II;Dramatic;2;4/4;8
+11;The Trap;Dramatic;2;4/4;9
+12;The Trap II;Dramatic;2;4/4;7
+13;Last Warning;Dramatic;2;4/4;7
+14;Last Warning II;Dramatic;2;4/4;9
+15;Rampart;Dramatic;2;4/4;9
+16;Rampart II;Dramatic;2;4/4;8
+17;Fracture;Dramatic;2;4/4;9
+18;Fracture II;Dramatic;2;4/4;7
+19;Ashes;Dramatic;2;4/4;8
+20;Ashes II;Dramatic;2;4/4;8
+21;Under Strain;Dramatic;2;4/4;8
+22;Under Strain II;Dramatic;2;4/4;9
+23;Rockfall;Dramatic;2;4/4;9
+24;Rockfall II;Dramatic;2;4/4;8
+25;Witness;Dramatic;2;4/4;7
+26;Witness II;Dramatic;2;4/4;8
+27;Face to Face;Dramatic;2;4/4;9
+28;Face to Face II;Dramatic;2;4/4;9
+29;Storm Ahead;Dramatic;2;4/4;9
+30;Storm Ahead II;Dramatic;2;4/4;7
+31;Ultimatum;Dramatic;2;4/4;7
+32;Ultimatum II;Dramatic;2;4/4;9
+33;Iron Gate;Dramatic;2;4/4;8
+34;Iron Gate II;Dramatic;2;4/4;9
+35;Banners High;Epic;4;4/4;10
+36;Banners High II;Epic;2;4/4;8
+37;Banners High III;Epic;2;4/4;10
+38;Crossing;Epic;2;4/4;9
+39;Crossing II;Epic;2;4/4;8
+40;Crossing III;Epic;2;4/4;9
+41;Citadel;Epic;2;4/4;10
+42;Citadel II;Epic;2;4/4;10
+43;Citadel III;Epic;2;4/4;10
+44;Dawn Victory;Epic;2;4/4;9
+45;Dawn Victory II;Epic;2;4/4;8
+46;Dawn Victory III;Epic;2;4/4;9
+47;Grand Ride;Epic;4;4/4;10
+48;Grand Ride II;Epic;2;4/4;8
+49;Grand Ride III;Epic;2;4/4;9
+50;Passage;Epic;2;4/4;9
+51;Passage II;Epic;2;4/4;9
+52;Passage III;Epic;2;4/4;9
+53;March Home;Epic;2;4/4;9
+54;March Home II;Epic;2;4/4;9
+55;March Home III;Epic;2;4/4;9
+56;Hill Fires;Epic;2;4/4;9
+57;Hill Fires II;Epic;2;4/4;8
+58;Hill Fires III;Epic;2;4/4;8
+59;Final Charge;Epic;2;4/4;9
+60;Final Charge II;Epic;4;4/4;9
+61;Final Charge III;Epic;2;4/4;10
+62;Beyond Pass;Epic;2;4/4;9
+63;Beyond Pass II;Epic;2;4/4;8
+64;Beyond Pass III;Epic;2;4/4;9
+65;Coronation;Epic;2;4/4;10
+66;Coronation II;Epic;2;4/4;9
+67;Coronation III;Epic;2;4/4;10
+68;Dusk Letter;Romantic;8;4/4;10
+69;Dusk Letter II;Romantic;2;4/4;9
+70;Dusk Letter III;Romantic;2;4/4;8
+71;Closer;Romantic;2;4/4;9
+72;Closer II;Romantic;2;4/4;8
+73;Closer III;Romantic;2;4/4;10
+74;Far from Ball;Romantic;2;3/4;10
+75;Far from Ball II;Romantic;2;3/4;8
+76;Far from Ball III;Romantic;2;3/4;12
+77;Open Room;Romantic;2;4/4;8
+78;Open Room II;Romantic;2;4/4;9
+79;Open Room III;Romantic;2;4/4;11
+80;Memory;Romantic;4;4/4;8
+81;Memory II;Romantic;2;4/4;10
+82;Memory III;Romantic;2;4/4;8
+83;New Season;Romantic;2;4/4;9
+84;New Season II;Romantic;2;4/4;9
+85;New Season III;Romantic;2;4/4;8
+86;After Rain;Romantic;2;4/4;9
+87;After Rain II;Romantic;2;4/4;8
+88;After Rain III;Romantic;2;4/4;10
+89;The Promise;Romantic;2;4/4;10
+90;The Promise II;Romantic;2;4/4;7
+91;The Promise III;Romantic;2;4/4;9
+92;Soft Words;Romantic;2;4/4;8
+93;Soft Words II;Romantic;2;4/4;10
+94;Soft Words III;Romantic;2;4/4;11
+95;Last Dance;Romantic;4;4/4;8
+96;Last Dance II;Romantic;2;3/4;10
+97;Last Dance III;Romantic;2;3/4;7
+98;Hands Free;Romantic;2;4/4;9
+99;Hands Free II;Romantic;2;4/4;10
+100;Hands Free III;Romantic;2;4/4;8
+101;Soft Steps;Suspense;2;4/4;9
+102;Before Silence;Suspense;8;4/4;8
+103;Wall Shadow;Suspense;4;4/4;7
+104;Low Pulse;Suspense;2;4/4;10
+105;False Alarm;Suspense;2;4/4;8
+106;Relay Race;Action;2;4/4;8
+107;Sharp Turn;Action;2;4/4;8
+108;Chase in 7/8;Action;2;7/8;9
+109;Double Pulse;Action;4;4/4;9
+110;Last Hurdle;Action;8;4/4;11
+111;Pizz Waltz;Classical & Dance;2;3/4;8
+112;Two Part Jig;Classical & Dance;4;4/4;9
+113;Minuet;Classical & Dance;2;3/4;8
+114;Light Bourree;Classical & Dance;2;4/4;8
+115;Court Dance;Classical & Dance;2;3/4;9
+116;Tag;Playful;4;4/4;9
+117;A Wink;Playful;2;4/4;8
+118;On Tiptoe;Playful;2;4/4;8
+119;Offbeat;Playful;2;4/4;8
+120;Small Slip;Playful;2;4/4;8
+121;Calm Horizon;Reflective;4;4/4;8
+122;Morning Light;Reflective;2;4/4;7
+123;Still Mirror;Reflective;2;4/4;7
+124;Breath;Reflective;2;4/4;7
+125;Door Ajar;Mystery;2;4/4;8
+126;Cloudy Glass;Mystery;4;4/4;8
+127;Flicker;Mystery;2;4/4;8
+128;In the Fog;Mystery;2;4/4;8
+129;Momentum;Test;2;4/4;10
+130;Held Chord;Free Play;;;

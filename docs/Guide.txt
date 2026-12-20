@@ -1,0 +1,32 @@
+GESTURE 1.7.5 English
+Orchestral Phrase Synthesizer for M-VAVE FM-1
+
+BEFORE YOU INSTALL
+This is custom firmware for the M-VAVE FM-1 only. Installation replaces the current firmware. Back up your settings and keep a working installer for your current firmware. Other firmware may overwrite saved data. Recovery may require a hardware programmer if installation fails. The software is provided without warranty.
+
+1. Extract the ZIP. Turn MASTER down before connecting headphones. Maximum headphone gain is increased by 12 dB.
+2. Close MIDI and audio applications and other MIDI browser tabs. Disconnect other MIDI instruments. Use a direct USB data connection and stable power.
+3. Open Install GESTURE.html in Chrome or Edge. The firmware is embedded in the page. Allow MIDI and SysEx access. Confirm the installation only when ready.
+4. Keep the USB cable connected and the page open until the transfer and restart finish. Never format a drive if prompted. During an update, the previous firmware may briefly show its own startup screen.
+5. If interrupted, keep the installer log. Resume with the same package if the loader allows it. To switch later, release all notes, wait for any save to finish, close this installer and open the installer for the desired firmware.
+
+FIRST PERFORMANCE
+Start on 110 Last Hurdle or 121 Calm Horizon. Play a note or hold a chord of up to five notes. Raise MASTER slowly.
+HOME 1 shows the phrase, meter and pulse. SELECT scrolls through all 129 phrases and slot 130 Held Chord. ALGORITHM selects a family. Press HOME again for Orchestra.
+
+HOME 2
+K1 Variation. Original plays the score. Movement 1 adds offbeats and bass pickups. Movement 2 keeps those and adds syncopation. Movement 3 adds triplets. Turn back to remove one layer at a time.
+K2 Profile changes the sound of the orchestra.
+K3 Density changes the rhythmic activity without changing tempo. This is also K2 in Live Jam.
+K4 Layers controls the live orchestration. The modulation wheel controls the same layers and expression. Responses depend on available sections and the 14-voice limit.
+
+LIVE CONTROLS
+REC toggles CHORD HOLD. Play another chord to replace the held chord.
+Tap OCT- or OCT+ to change octave doubling. Press both to reset. Hold either for 400 ms to start a descending or ascending fill on the next sixteenth note. Keep holding to repeat. Change chords while playing. Release to return to the ongoing phrase. Hold a chord or enable CHORD HOLD to keep playing after release.
+MiniLab 3 pads 1 and 2 mirror OCT- and OCT+ without Shift. They use notes 36 and 37 on MIDI channel 10. Keep the keyboard on a different channel. The pads do not play those notes on channel 10.
+SEL sets tempo, sync, MIDI channel and transport. FX opens Live Jam. ENV sets attack and release. LFO controls vibrato and tremolo. ARP opens GRIDS. GLO controls EQ and stereo width.
+EDIT opens the mixer. K1 selects a section, K2 sets level, K3 sets reverb send and K4 sets pan. Press a section button repeatedly or turn SELECT to change pages.
+Tap SAVE and wait for confirmation. Hold SAVE for two seconds and follow the prompt to reset the selected phrase's FX. Release notes before saving.
+
+PACKAGE CONTENTS
+Screen Preview.html shows simulated screens. The three CSV files list phrases, mix settings and FX presets. The source archive includes license files. SHA256.txt lists checksums. The English edition uses the same phrase numbers and musical data as the French edition.
