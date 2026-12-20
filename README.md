@@ -30,6 +30,10 @@ Tap OCT− or OCT+ for octave doubling. Hold either button for a descending or a
 
 The build script expects the external Jieli PI32V2 Linux toolchain archive at `/mnt/share/tc.tar.xz` and the firmware source mounted at `/mnt/share`. The toolchain and the original local packaging environment are external dependencies. The supplied ZIP is the verified installation package.
 
+## Sample credits
+
+See [recording sources and sound design](SAMPLES-CREDITS.md) for section credits, processing notes and sample licenses.
+
 ## Release status
 
 Private development snapshot. The English edition has been checked in simulation. Verify it on hardware and review redistribution rights for the sample bank, artwork and third-party components before publication. See the [source license](firmware/LICENSE) and [third-party notices](firmware/LICENSES/).
