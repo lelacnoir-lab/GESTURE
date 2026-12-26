@@ -1,0 +1,12 @@
+{
+  "displayname": "GESTURE",
+  "author": "T-TAURI",
+  "what": "Play a chord to conduct six sampled orchestral sections with 14 voices. Shape 129 phrases with live layers, rhythmic variations, fills and Motion. Edit scores and swap phrases over USB MIDI with the included web editor.",
+  "kinds": [
+    "chords",
+    "synth"
+  ],
+  "color": "#70DFFF",
+  "image": "media/2.1/fm00.png",
+  "sounds": "licensed: Versilian Studios VSCO 2 CE (CC0 1.0), Sonatina Symphonic Orchestra (Sampling Plus 1.0), SSO French horn sustains (CC BY-SA 3.0). See SAMPLES-CREDITS.md"
+}
