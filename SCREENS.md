@@ -1,80 +1,98 @@
-# GESTURE · Screen gallery
+# GESTURE 2.1 · Screen gallery
 
 [Back to the performance guide](README.md)
 
-All 23 pages from the 240 × 240 display simulator for GESTURE 1.7.5 English. The examples use phrase 110, **Last Hurdle**. Diagnostic numbers reflect the simulator.
+## FM-1
 
-## HOME · Choose and shape a phrase
+Native 240 × 240 views rendered with the 2.1 firmware display code. Diagnostic readings reflect the simulator.
 
-<p align="center">
-  <img src="media/screens/phrases.png" width="30%" alt="phrases">
-  <img src="media/screens/orchestra.png" width="30%" alt="orchestra">
-</p>
-
-## FX · Live performance and dynamics
+### Home · Phrases / Orchestra
 
 <p align="center">
-  <img src="media/screens/live-jam.png" width="30%" alt="live jam">
-  <img src="media/screens/dynamics.png" width="30%" alt="dynamics">
-  <img src="media/screens/extra.png" width="30%" alt="extra">
+<img src="media/2.1/fm00.png" width="30%" alt="Phrases">
+<img src="media/2.1/fm01.png" width="30%" alt="Orchestra">
 </p>
 
-## FX · Space and orchestration
+### FX · Live Jam / Dynamics / Extra Notes / Reverb / Layers / Orchestral Ensemble / Orchestra / Ping-Pong
 
 <p align="center">
-  <img src="media/screens/reverb.png" width="30%" alt="reverb">
-  <img src="media/screens/layers.png" width="30%" alt="layers">
+<img src="media/2.1/fm10.png" width="30%" alt="Live Jam">
+<img src="media/2.1/fm11.png" width="30%" alt="Dynamics">
+<img src="media/2.1/fm12.png" width="30%" alt="Extra Notes">
+<img src="media/2.1/fm13.png" width="30%" alt="Reverb">
+<img src="media/2.1/fm14.png" width="30%" alt="Layers">
+<img src="media/2.1/fm15.png" width="30%" alt="Orchestral Ensemble">
+<img src="media/2.1/fm16.png" width="30%" alt="Orchestra">
+<img src="media/2.1/fm17.png" width="30%" alt="Ping-Pong">
 </p>
+
+### SEL · Tempo and MIDI
 
 <p align="center">
-  <img src="media/screens/ensemble.png" width="30%" alt="ensemble">
-  <img src="media/screens/hall.png" width="30%" alt="hall">
+<img src="media/2.1/fm20.png" width="30%" alt="Tempo and MIDI">
 </p>
 
-## EDIT · Mixing and scoring
+### ENV · Bowed / Pizzicato Level
 
 <p align="center">
-  <img src="media/screens/mixer.png" width="30%" alt="mixer">
-  <img src="media/screens/quantize.png" width="30%" alt="quantize">
+<img src="media/2.1/fm30.png" width="30%" alt="Bowed">
+<img src="media/2.1/fm31.png" width="30%" alt="Pizzicato Level">
 </p>
+
+### LFO · Motion
 
 <p align="center">
-  <img src="media/screens/sections.png" width="30%" alt="sections">
-  <img src="media/screens/notes.png" width="30%" alt="notes">
+<img src="media/2.1/fm40.png" width="30%" alt="Motion">
 </p>
 
-## GRIDS · Rhythm and orchestration
+### EDIT · Mixer / Quantize / Sections / Notes and articulation
 
 <p align="center">
-  <img src="media/screens/grids.png" width="30%" alt="grids">
-  <img src="media/screens/weights.png" width="30%" alt="weights">
-  <img src="media/screens/rhythm.png" width="30%" alt="rhythm">
+<img src="media/2.1/fm50.png" width="30%" alt="Mixer">
+<img src="media/2.1/fm51.png" width="30%" alt="Quantize">
+<img src="media/2.1/fm52.png" width="30%" alt="Sections">
+<img src="media/2.1/fm53.png" width="30%" alt="Notes and articulation">
 </p>
 
-## ENV · String envelopes
+### GLO · Three-band EQ / Stereo and diagnostics
 
 <p align="center">
-  <img src="media/screens/bowed.png" width="30%" alt="bowed">
-  <img src="media/screens/pizzicato.png" width="30%" alt="pizzicato">
+<img src="media/2.1/fm60.png" width="30%" alt="Three-band EQ">
+<img src="media/2.1/fm61.png" width="30%" alt="Stereo and diagnostics">
 </p>
 
-## LFO · Modulation
+### ARP · GRIDS / Sections / Playing
 
 <p align="center">
-  <img src="media/screens/vibrato.png" width="30%" alt="vibrato">
-  <img src="media/screens/tremolo.png" width="30%" alt="tremolo">
+<img src="media/2.1/fm70.png" width="30%" alt="GRIDS">
+<img src="media/2.1/fm71.png" width="30%" alt="Sections">
+<img src="media/2.1/fm72.png" width="30%" alt="Playing">
 </p>
 
-## GLO · Tone and stereo field
+## Web editor
 
-<p align="center">
-  <img src="media/screens/eq.png" width="30%" alt="eq">
-  <img src="media/screens/stereo.png" width="30%" alt="stereo">
-</p>
+Captured from the packaged English editor with Momentum selected in local preview.
 
-## SEL · Clock and MIDI
+### Orchestra
 
-<p align="center">
-  <img src="media/screens/tempo.png" width="30%" alt="tempo">
-</p>
+![Orchestra](media/2.1/orchestra.jpg)
 
+### Mixer
+
+![Mixer](media/2.1/mixer.jpg)
+
+### Score Editor
+
+![Score Editor](media/2.1/score.jpg)
+
+### Effects
+
+![Effects](media/2.1/effects.jpg)
+
+### Library
+
+![Library](media/2.1/library.jpg)
+
+### Banks
+
+![Banks](media/2.1/banks.jpg)
