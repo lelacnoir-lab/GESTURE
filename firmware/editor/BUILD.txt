@@ -1,0 +1,1 @@
+Build velocityweb.c with -DLAB_N=14 -O3 -ffreestanding -nostdlib --target=wasm32 -Iwork/lab16/en175/source and export the functions used by editor.js. Run node build.cjs in editor after replacing engine.wasm.

@@ -38,6 +38,10 @@ static void restore(void){
    active=i;
  }
  if(active<0)return;
+ // Keep old preset offsets, discard legacy modulation and start dry.
+ if(C[VWAIT]!=1499||C[TTGT]!=4){
+  C[VDEP]=0;C[VRATE]=48;C[VWAIT]=1499;C[VTGT]=2;C[TDEP]=78;C[TTGT]=4;
+ }
  // Earlier versions never used part zero. Only initialize a completely empty slot.
  unsigned any=0;
  for(unsigned j=0;j<sizeof(Part);j++)any|=((const u8*)&prefs.parts[0])[j];

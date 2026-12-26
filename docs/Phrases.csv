@@ -24,15 +24,15 @@
 23;Rockfall;Dramatic;2;4/4;9
 24;Rockfall II;Dramatic;2;4/4;8
 25;Witness;Dramatic;2;4/4;7
-26;Witness II;Dramatic;2;4/4;8
-27;Face to Face;Dramatic;2;4/4;9
+26;Pursuit;Momentum;2;4/4;
+27;Iron Pulse;Momentum;2;4/4;
 28;Face to Face II;Dramatic;2;4/4;9
-29;Storm Ahead;Dramatic;2;4/4;9
+29;Running Shadows;Momentum;2;4/4;
 30;Storm Ahead II;Dramatic;2;4/4;7
 31;Ultimatum;Dramatic;2;4/4;7
 32;Ultimatum II;Dramatic;2;4/4;9
 33;Iron Gate;Dramatic;2;4/4;8
-34;Iron Gate II;Dramatic;2;4/4;9
+34;The Chase;Momentum;2;4/4;
 35;Banners High;Epic;4;4/4;10
 36;Banners High II;Epic;2;4/4;8
 37;Banners High III;Epic;2;4/4;10
@@ -62,8 +62,8 @@
 61;Final Charge III;Epic;2;4/4;10
 62;Beyond Pass;Epic;2;4/4;9
 63;Beyond Pass II;Epic;2;4/4;8
-64;Beyond Pass III;Epic;2;4/4;9
-65;Coronation;Epic;2;4/4;10
+64;Dark Engine;Momentum;2;4/4;
+65;Last Stand;Momentum;2;4/4;
 66;Coronation II;Epic;2;4/4;9
 67;Coronation III;Epic;2;4/4;10
 68;Dusk Letter;Romantic;8;4/4;10
@@ -88,9 +88,9 @@
 87;After Rain II;Romantic;2;4/4;8
 88;After Rain III;Romantic;2;4/4;10
 89;The Promise;Romantic;2;4/4;10
-90;The Promise II;Romantic;2;4/4;7
+90;Rising Storm;Momentum;2;4/4;
 91;The Promise III;Romantic;2;4/4;9
-92;Soft Words;Romantic;2;4/4;8
+92;Final Escape;Momentum;2;4/4;
 93;Soft Words II;Romantic;2;4/4;10
 94;Soft Words III;Romantic;2;4/4;11
 95;Last Dance;Romantic;4;4/4;8
@@ -127,5 +127,5 @@
 126;Cloudy Glass;Mystery;4;4/4;8
 127;Flicker;Mystery;2;4/4;8
 128;In the Fog;Mystery;2;4/4;8
-129;Momentum;Test;2;4/4;10
+129;Momentum;Momentum;2;4/4;10
 130;Held Chord;Free Play;;;

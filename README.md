@@ -4,14 +4,22 @@
 
 <h1 align="center">GESTURE</h1>
 <p align="center"><strong>Orchestral Phrase Synthesizer for the M-VAVE FM-1</strong><br>
-English edition · Firmware 1.7.5</p>
+English edition · Firmware 2.1</p>
 
 <p align="center">
-  <a href="releases/GESTURE-1.7.5-English.zip"><strong>Download the English ZIP</strong></a> ·
+  <a href="releases/GESTURE-2.1-English.zip"><strong>Download the English ZIP</strong></a> ·
   <a href="docs/Guide.txt">Installation guide</a> ·
   <a href="docs/Phrases.csv">Phrase library</a> ·
   <a href="SCREENS.md">All 23 screens</a>
 </p>
+
+## New in 2.1
+
+The 129 phrases now feature family-specific pizzicato patterns. Use **ENV 2 · K3** to adjust Pizzicato Level globally from mute to 200%. Start at 100% and try Movement 3.
+
+Open **GESTURE-Web-Editor.html** from the extracted ZIP to edit scores and manage banks. Close the installer before connecting the editor.
+
+**Installation resets all 129 scores. Save your custom scores first.** Screenshots below show version 1.7.5.
 
 ## Play a chord. Conduct the orchestra.
 
@@ -113,8 +121,9 @@ Press **ARP** to open GRIDS. Move along the X and Y axes, then turn Morph to ble
 | FX 2–3 · Dynamics and Extra Notes | Velocity response, accents, attack, extra-note amount, level, placement and direction |
 | FX 4–5 · Reverb and Layers | Decay, pre-delay, clarity, section choice, placement and doubling |
 | FX 6–7 · Ensemble and Orchestra | Depth, width, motion, hall, dynamic arc, section spread and bowing |
-| ENV | Independent attack and release for bowed and pizzicato strings |
-| LFO | Vibrato with delayed onset and tremolo with selectable waveform, targeted by section |
+| ENV | String envelopes and Pizzicato Level |
+| LFO | MOTION automates movements with Rise, Fall, Wave or Random |
+| FX · Delay | Stereo ping-pong delay |
 | GLO | Three-band EQ, stereo width, CPU peaks, late audio blocks and voice steals |
 
 ## Find a starting point
@@ -150,7 +159,7 @@ MIDI channel 10 reserves notes 36 and 37 for the pads. Use a different channel f
 
 **Custom firmware for the M-VAVE FM-1 only.** Back up your settings and keep a working installer for your current firmware. Turn MASTER down before using headphones.
 
-1. Download the [English package](releases/GESTURE-1.7.5-English.zip) and extract it.
+1. Download the [English package](releases/GESTURE-2.1-English.zip) and extract it.
 2. Read [the installation guide](docs/Guide.txt). Close other MIDI applications and connect the FM-1 directly with a USB data cable.
 3. Open **Install GESTURE.html** in Chrome or Edge. Allow MIDI and SysEx access. Confirm only when ready to replace the current firmware.
 4. Keep power and USB connected until installation and restart finish.
@@ -164,8 +173,8 @@ The build script expects the external Jieli PI32V2 Linux toolchain archive at `/
 
 **English ZIP · SHA-256**
 
-`4bd5fb9af171a3c9e9f152b904bf9b42d1a28e27836e259538daa645d3dd6565`
+`7658fc53edccfbf1cac9b4835649ef7c3d7c735b144bd5722b18ab84c249386a`
 
-Private development snapshot. The English edition has been checked in simulation. Verify it on hardware and review redistribution rights for the sample bank, artwork and third-party components before publication.
+Private development snapshot. Tested on the FM-1. Review redistribution rights for the sample bank, artwork and third-party components before publication.
 
 </details>

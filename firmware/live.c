@@ -15,16 +15,14 @@ static void setPhysical(u32 notes){
  physical=notes;velocity=100;dirty=1;
 }
 static u32 last_clock; static int clock_port=-1;
-static int familie(int n){return record(n)[0];}
+
+static const u8 orderM[]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,28,30,31,32,33,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,91,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,26,27,29,34,64,65,90,92,130};
+static int indexM(int id){int n=0;while(orderM[n]!=id)n++;return n;}
+static int familie(int n){return n==130?10:fam20[n-1];}
 static void family_move(int d){
- int id=phrase;
- while(d){
-   int f=familie(id);
-   if(d>0){do{id=id==130?1:id+1;}while(familie(id)==f);d--;}
-   else{while(id>1&&familie(id-1)==f)id--;id=id==1?130:id-1;
-        f=familie(id);while(id>1&&familie(id-1)==f)id--;d++;}
- }
- gesture_select(id);
+ int f=((familie(phrase)+d)%11+11)%11;
+ int n=0;while(familie(orderM[n])!=f)n++;
+ gesture_select(orderM[n]);
 }
 static void set_sync(int on){
  external=on;running=!on;clock_port=-1;last_clock=0;
@@ -106,7 +104,7 @@ static void receive(u32 p,u32 now){
     case 20:bpm=40+(v*180+63)/127;break;
     case 21:intensity=v;break;case 22:extras=v;break;case 23:case 91:wet=v;break;
     case 24:base=v;break;case 25:gesture_select(v+1);break;
-    case 26:family_move((v*10/128)-familie(phrase));break;case 27:midiVol=v;break;
+    case 26:family_move((v*11/128)-familie(phrase));break;case 27:midiVol=v;break;
    }break;
  }
 }
@@ -119,6 +117,7 @@ static int pos[4],damp[4],wetQ=22*256,gainQ;
 // the group being read and the following one. No instantaneous gain cuts.
 static int look123[128],at123,peak123,previous123=4096,trim123=4096*1024,step123;
 static void output_pair(s16 *out,int l,int r,int gain){
+ ppProcess(&l,&r);
  int x=l*gain>>7,y=r*gain>>7;
  int a=x<0?-x:x,b=y<0?-y:y,peak=a>b?a:b;
  if(peak>peak123)peak123=peak;

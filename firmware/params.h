@@ -8,7 +8,7 @@ typedef struct {unsigned short id;u8 part,pad;u32 event;} Patch;
 typedef struct {u32 magic,seq,crc;int id,speed,ext,oct,live[4],cfg[NC],count;Part parts[130];Patch patches[30];} Preset;
 _Static_assert(sizeof(Preset)<=4096,"sector");
 static Preset prefs={.cfg={64,16,0,64,0,0,80,14,64,0,0,64,36,30,35,94,1,0,64,0,
- 14,124,2,50,0,55,180,0,0,40,0,0,0,0,0,0,100,0}};
+ 14,124,2,50,40,48,1499,2,78,0,0,4,0,0,0,0,100,0}};
 #define C prefs.cfg
 #define PART prefs.parts[phrase==130?0:phrase]
 static volatile int poster;static int strip; static int page,sub,part,cursor;
@@ -17,7 +17,7 @@ static volatile int notice;
 static int clamp(int x,int lo,int hi);
 static const int grids[]={0,48,24,12,18,8,6,3};
 static u32 edited[4][512];static int total[4];
-static int vib[4],trem[4],atk[2],rel[2];
+static int atk[2],rel[2];
 static int pattern_scale(int p){
  int g=grids[PART.grid],c=phrase==130?24:pulse120[phrase-1];return g?(p*g+c/2)/c:p;
 }
@@ -59,15 +59,12 @@ static void change_event(int slot,int d){
  prepare_tracks();
 }
 static int tri(u32 t){int z=(t>>23)&511;return z<256?z-128:383-z;}
-static u32 vp,tp,cp;
+#include "pingpong.h"
+static u32 cp;
 static void modulate(int frames){
  for(int b=0;b<2;b++){atk[b]=32767/(1+44*(C[b?AA:PA]+C[ATT]));rel[b]=32767/(1+44*(C[b?AR:PR]+(b?expression:0)))+1;}
- vp+=974u*C[VRATE]*frames;tp+=974u*C[TRATE]*frames;cp+=195u*(1+C[RATE])*frames;
- int tv=C[TWAVE]==1?((tp>>31)?127:-128):C[TWAVE]==2?(int)(tp>>24)-128:tri(tp);
- for(int i=0;i<4;i++){
-   vib[i]=(!C[VTGT]||C[VTGT]==i+1)?tri(vp)*C[VDEP]/256:0;
-   trem[i]=(!C[TTGT]||C[TTGT]==i+1)?(128-tv)*C[TDEP]/256:0;
- }
+ cp+=195u*(1+C[RATE])*frames;
+ ppPrepare();
 }
 static int active_note,queued_count;static u8 queued[5];
 static void apply_keys(void);

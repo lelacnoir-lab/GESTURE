@@ -30,7 +30,7 @@ extern void isr_alnk0(void),isr_timer5(void);
 static s32 dma[1024] __attribute__((aligned(16)));
 static s16 scratch[512] __attribute__((aligned(64)));
 static volatile u32 blocks_done,ms;
-#define FL_RANGE_OK(o,n) (FL_IN(o,n,FL_OTA_LO,FL_OTA_HI)||FL_IN(o,n,0xde000u,0xe0000u))
+#define FL_RANGE_OK(o,n) (FL_IN(o,n,FL_OTA_LO,FL_OTA_HI)||FL_IN(o,n,0x8c000u,0x92000u)||FL_IN(o,n,0xde000u,0xe0000u))
 #include "fm1_flash.h"
 static int nvread(u32 a,u8 *b,u32 n){return FL_FAR(fl_read_ram)(a,b,n);}
 static int nverase(u32 a){u32 us;return FL_FAR(fl_erase4k_ram)(a,&us);}
@@ -38,6 +38,7 @@ static int nvwrite(u32 a,const u8 *b,u32 n){u32 us;return FL_FAR(fl_prog_ram)(a,
 #include "save.h"
 static int storage_ok;
 #include "src/ota.c"
+#include "preview_usb.h"
 #define fm1_ms ms
 static int recovery_active,flash_ok;
 #include "src/recovery.c"
@@ -114,7 +115,7 @@ void fm1_cstart(void){
  fm1_mailbox_clear();
  int manual=recovery_key();
  if(mode==BOOT_RECOVERY||manual)recovery_main();
- if(!gesture_init())recovery_main();
+ fl_plain_window_init();if(!boot20()||!gesture_init())recovery_main();
  storage_ok=FL_JEDEC_OK(FL_FAR(fl_jedec_ram)());if(storage_ok)restore();
  lcd_init();draw(1);fm1_wdt_feed();
  fm1_adc_init();fm1_wdt_feed();
@@ -126,7 +127,7 @@ void fm1_cstart(void){
    if(seen!=blocks_done){seen=blocks_done;fm1_wdt_feed();}
    if(!ready&&blocks_done>512){bootguard_clear(&boot);ready=1;}
    if(usb.uboot_req){fm1_irq_off();fm1_audio_stop();if(dualReady){fm1_cpu1_hold();dualReady=0;}fm1_enter_uboot();}
-   usb_retry(ms);ota_service();
+   usb_retry(ms);if(sx_ready&&!pvService())ota_service();
    if(usb.ota_req){
       usb.ota_req=0;
       // Preserve the enumerated USB link. Hand polling to the recovery loop
@@ -149,6 +150,7 @@ void fm1_cstart(void){
    for(int i=0;i<7;i++)submit(i,fm1_enc_take(i));
    for(int i=0;i<7;i++)fm1_led_key(i?i+1:8,!poster&&page==i);for(int k=10;k<=13;k++)fm1_led_key(k,k==10?!poster&&page==MAP15:poster==k);
    fm1_led_key(0,octLevel<0);fm1_led_key(1,octLevel>0);fm1_led_key(9,request||saveHeld||notice==1||notice==9);
+   if(pvOn&&request){request=0;notice=3;redraw++;}
    if(request&&!nk&&!fm1_in.notes){
     lcd_sync();fm1_irq_off();unsigned op=request;if(!op){fm1_irq_on();continue;}request=0;
     int busy=nk||fm1_in.notes||mi_r!=mi_w;
@@ -169,3 +171,8 @@ void fm1_cstart(void){
  }
 }
 
+void *memset(void *dst,int c,unsigned n){
+ volatile unsigned char *p=dst;
+ while(n--)*p++=(unsigned char)c;
+ return dst;
+}

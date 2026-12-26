@@ -67,7 +67,7 @@ static void tail(Voice *v){
 }
 static void releaseHeld(void){for(int i=0;i<N;i++)if(voices[i].active)voices[i].gate=0;}
 
-static int profile=1,variation; static unsigned rr[6],rng=817;
+static int pizzLevel=100;static int profile=1,variation; static unsigned rr[6],rng=817;
 static const unsigned char style[5][10]={
  {125,110,114,82,44,36,108,147,90,64},{128,128,128,128,128,128,128,128,128,128},
  {116,128,146,141,143,102,159,75,155,182},{128,125,145,150,159,96,105,215,136,111},
@@ -79,7 +79,8 @@ static int keys[5],nk,phrase,position,length,bar,reinforce,bpm,cycle;
 static u32 phase;static int windIndex[2],missing;
 static const u32 steps[7]={6889,7298,7732,8192,8679,9195,9742};
 static const int pan[6]={61,105,159,141,96,180};
-static const u8 *record(int id){static const u8 pad[]="\011\030\140\000Accord tenu\000\000\000\000";if(id==130)return pad;return scores+rd(scores+8+(id-1)*4);}
+#include "bank20.h"
+static const u8 *record(int id){static const u8 pad[]="\011\030\140\000Accord tenu\000\000\000\000";if(id==130)return pad;return score20(id);}
 #include "params.h"
 static int density,rhythmTarget;
 #include "phrasefx.h"
@@ -92,16 +93,25 @@ static int horn126(int r){
  return r<38?r*52/38:r<76?52+(r-38)*62/38:114+(r-76)*29/51;
 }
 static void reset15(void);
-static void rewind_tracks(void){reset15();
+#include "preview_ram.h"
+static unsigned desks201;
+static void rewind_tracks(void){pvCursor=0;
+ if(pvOn||custom20){
+  desks201=0;
+  const u8 *q=pvOn?pvData[pvSlot]:custom20+27;
+  int n=pvOn?pvCount:le20(custom20+1);
+  while(n--){desks201|=1u<<q[2];q+=10;}
+ }
+reset15();
  for(int i=0;i<3;i++)due125[i]=0;
  const u8 *p=record(phrase);
- length=pattern_scale(p[2]+256*p[3]);bar=phrase==130?96:pattern_scale(meter120[phrase-1]);windIndex[0]=windIndex[1]=0;
+ length=pattern_scale(p[2]+256*p[3]);bar=phrase==130?96:custom20?custom20[0]:pattern_scale(meter120[phrase-1]);if(custom20)length=le20(p+2);windIndex[0]=windIndex[1]=0;
  for(int i=0;i<4;i++){track[i]=(const u8*)edited[i];remaining[i]=total[i];}
- position=0;
+ position=0;if(pvOn){length=pvLength;bar=pvBar;}
 }
 int gesture_select(int id){
- if(id<1||id>130)return 0;if(id==130||phrase==130){releaseHeld();swell=0;queued_count=0;}
- end17();if(phrase!=id){cancelOnPhraseChange();loadFX(id);}missing=nk>=3?(1<<nk)-1:0;phrase=id;cursor=0;prepare_tracks();redraw++;cycle=0;rewind_tracks();phase=2646000;return length;
+ if(id<1||id>130)return 0;if(id!=phrase)pvLeave();if(id==130||phrase==130){releaseHeld();swell=0;queued_count=0;}
+ end17();if(phrase!=id){cancelOnPhraseChange();loadFX(id);}missing=nk>=3?(1<<nk)-1:0;phrase=id;select20(id);cursor=0;prepare_tracks();redraw++;cycle=0;rewind_tracks();phase=2646000;return length;
 }
 void gesture_control(int tempo,int amount){
  bpm=tempo<40?40:tempo>220?220:tempo;
@@ -147,7 +157,7 @@ static void defaultDesk16(Part *m,int i){
   m->level[k]=k?100:50;m->send[k]=i?sends14[k]:100;
   m->balance[k]=(pan[k]*100+64)/128;
  }
- unsigned x=(i?i:130)*2654435963u;
+ unsigned x=(i&&fam20[i-1]==9?129:i?i:130)*2654435963u;
  x^=x>>16;x*=2246822519u;x^=x>>13;
  m->balance[0]=50+((x&255)*41>>8);
  m->balance[5]=110+(((x>>8)&255)*41>>8);
@@ -157,7 +167,7 @@ static void defaultDesk16(Part *m,int i){
 static void unpack16(void);
 int gesture_init(void){
  unpack16();
- if(rd(bank)!=0x31444847u||rd(scores)!=0x31505347u||rd(scores+4)!=129)return 0;
+ if(rd(bank)!=0x31444847u)return 0;
  for(int i=0;i<N;i++)voices[i].active=0;
  for(int i=0;i<8;i++){
    Decoder d;int id=(i/2)*4+(i&1);setup(&d,id);
@@ -357,34 +367,60 @@ static int long125(int i,int p,const u8 *ptr,int left){
  return clamp(g,1,1023);
 }
 #include "map15.h"
-static const u8 dance16[][7]={{74,0,90,0,83,88,0},{74,24,64,1,77,91,3},{74,48,64,2,75,78,0},{74,72,86,0,80,92,0},{74,96,64,2,78,92,2},{74,120,64,1,73,83,0},{74,132,64,2,72,56,0},{75,0,78,0,73,99,0},{75,12,64,2,70,56,0},{75,24,64,1,75,95,3},{75,32,64,2,69,60,0},{75,40,64,1,69,64,0},{75,48,64,2,80,86,0},{75,72,79,0,77,99,0},{75,96,64,2,76,91,2},{75,120,64,1,73,82,0},{75,128,64,2,69,65,0},{75,136,64,1,69,57,0},{76,0,91,0,84,91,0},{76,24,64,2,50,99,0},{76,48,64,1,52,89,0},{76,60,64,2,72,62,0},{76,72,43,0,75,98,0},{76,96,64,1,80,89,3},{76,120,64,2,79,82,2},{96,0,80,0,78,101,3},{96,18,64,0,68,50,0},{96,24,64,2,73,98,0},{96,48,64,1,77,86,3},{96,66,64,2,68,57,0},{96,72,80,0,81,97,3},{96,96,64,1,75,96,0},{96,108,64,2,71,59,0},{96,120,64,1,80,87,3},{97,0,79,0,79,96,0},{97,24,64,1,52,105,3},{97,48,64,2,81,85,0},{97,72,78,0,75,100,0},{97,84,64,2,72,67,0},{97,96,64,1,75,95,3},{97,120,64,2,51,94,0},{97,132,64,1,56,63,0},{111,0,45,0,51,112,0},{111,24,64,1,54,107,3},{111,48,64,2,55,93,2},{111,60,64,1,58,60,0},{111,72,48,0,50,115,0},{111,96,64,2,54,103,2},{111,108,64,1,58,66,0},{111,120,64,2,52,98,2},{113,0,82,0,80,90,0},{113,24,64,2,79,90,2},{113,48,64,1,72,80,0},{113,60,64,2,71,65,0},{113,72,83,0,81,98,0},{113,96,64,1,72,87,0},{113,108,64,2,71,70,0},{113,120,64,1,78,82,3},{115,0,46,0,74,104,0},{115,18,64,2,59,61,0},{115,24,64,1,73,92,3},{115,48,64,2,52,102,0},{115,72,47,0,74,103,0},{115,90,64,1,59,64,0},{115,96,64,2,74,98,2},{115,114,64,1,59,55,0},{115,120,64,2,73,90,0},{115,132,64,1,56,71,0}};
-// Exact approved waltz voicings in the default arrangement. User edits take precedence.
-static int dance_play16(void){
- if(bar!=72||meter120[phrase-1]!=72||density||morph15||extras||PART.role[2]||PART.role[3])return 0;
- for(int k=0;k<prefs.count;k++)if(prefs.patches[k].id==phrase&&prefs.patches[k].part>=2)return 0;
- if(position%2)return 1;
- for(unsigned k=0;k<sizeof(dance16)/sizeof(dance16[0]);k++){
-  const u8 *x=dance16[k];if(x[0]!=phrase||x[1]!=position)continue;
-  int b=x[2]-64,g=x[4]-64,dur=g<0?-g:g;
-  if(b){active_note=2;note(3,b>0,keys[0],b>0?b:-b,104,3);}
-  active_note=g<0?1:0;note(2,g>0,degree(x[3]),dur,x[5],3);
-  if(x[6])note(2,g>0,degree(x[6]-1),dur,x[5]*57/100,3);
-  active_note=0;break;
- }
- return 1;
-}
 #include "music.h"
 static int room175(int need){
  int free=0;for(int z=0;z<N;z++)free+=!voices[z].active;
  return free>=need;
 }
+static int moMode,moSpeed=1,moDepth=3,moSmooth=15,moStep,moTick,moAmount,moStart,moTarget,moSpan;
+static unsigned moRand=317;
+static int motionTarget(int i){
+ int n=moDepth+1;
+ if(moMode==1)return i%n;
+ if(moMode==2)return moDepth-i%n;
+ if(moMode==3){int j=i%(2*n);return j<n?j:2*n-1-j;}
+ if(!i)return 0;
+ moRand=moRand*1664525u+1013904223u;
+ int next=(moRand>>16)%moDepth;
+ return next>=moTarget?next+1:next;
+}
+static void motionRestart(void){
+ redraw++;moStep=moTick=0;moTarget=motionTarget(0);
+ moAmount=moStart=moTarget*256;
+}
+static void motion(int mode,int speed,int depth,int smooth){
+ int reset=moMode!=mode||moDepth!=depth;
+ moMode=clamp(mode,0,4);moSpeed=clamp(speed,0,4);
+ moDepth=clamp(depth,1,3);moSmooth=clamp(smooth,0,100);
+ int span=clamp((bar<<moSpeed)/2,1,32767);
+ if(moSpan)moTick=moTick*span/moSpan;
+ moSpan=span;
+ if(reset)motionRestart();
+ if(moTarget>moDepth)moTarget=moDepth;
+ moAmount=clamp(moAmount,0,moDepth*256);
+ moStart=clamp(moStart,0,moDepth*256);
+}
+static void motionTick(void){
+ if(!moMode)return;
+ if(!position&&!cycle)motionRestart();
+ if(moTick>=moSpan){
+  moTick=0;moStart=moAmount;moTarget=motionTarget(++moStep);redraw++;
+ }
+ int fade=moSpan*moSmooth/100;
+ moTick++;
+ moAmount=moTick>=fade?moTarget*256:moStart+(moTarget*256-moStart)*moTick/fade;
+}
 static void movement175(int t){
- if(!variation)return;
+ int amount=moMode?moAmount:variation*256;
+ if(!amount)return;
+ 
  unsigned seed=rng,seq[6];for(int i=0;i<6;i++)seq[i]=rr[i];
  int saved=missing,old=active_note;active_note=0;
- for(int layer=1;layer<=variation;layer++){
+ for(int layer=1;(layer-1)*256<amount;layer++){
+  int strength=clamp(amount-(layer-1)*256,0,256);
+  if(strength<8)continue;
   int before=sameCount;
- if(layer==1&&t%24==12&&room175(2))note(2,0,degree(t%48==12?2:1),7,51,2);
+ if(layer==1&&(pvOn||custom20)&&t==(phrase%3+1)*6&&room175(2))note(2,1,degree(2),8,68*strength/256,2);
  if(layer>=2){
   int reply=((position/bar)+cycle)&1;
   int p=-1,gate=6,accent=64,bow=1,deg=0;
@@ -405,37 +441,20 @@ static void movement175(int t){
     p=t==tail+8?1:2;deg=p==1?1:0;bow=p==2;accent=p==2?60:46;
    }
   }
-  if(p>0){
+  if(p>0&&bow){
    if(p==1)p=2;
    int free=0;for(int z=0;z<N;z++)free+=!voices[z].active;
-   if(free>=2&&PART.level[p])note(p,bow,degree(deg),gate,accent,2);
-  }
- }
- // Sparse bass answers, tied to the played bass, independent of the wheel.
- if(layer&&PART.level[3]&&total[3]){
-  int alt=((position/bar)+cycle)&1,vel=0,gate=5,bow=0;
-  if(layer==1&&alt&&t==bar-12)vel=43;
-  if(layer==2){
-   if(t==(alt?18:bar-6)){vel=55;gate=10;bow=1;}
-   else if(!alt&&t==30)vel=44;
-  }
-  if(layer==3){
-   int beat=bar==84?48:bar-24;
-   if(t==beat+8)vel=44;
-   else if(t==beat+16){vel=52;bow=1;}
-   else if(alt&&t==16)vel=40;
-  }
-  if(vel){
-   int free=0;for(int z=0;z<N;z++)free+=!voices[z].active;
-   if(free>=3)note(3,bow,keys[0],gate,vel,1);
+   if(free>=2&&PART.level[p])note(p,bow,degree(deg),gate,accent*strength/256,2);
   }
  }
 
+
+ if(layer==2&&t==30&&room175(3)&&PART.level[3])note(3,1,keys[0],10,89*strength/256,1);
   // One short answering line, only from desks admitted by live reinforcement.
   if(sameCount>before&&room175(4)){
    int q=((position/bar)+cycle+t/6+layer)&1;
    int desk=can172(5)&&q?5:can172(0)&&!q?0:can172(4)&&q?4:can172(1)?1:-1;
-   if(desk>=0)note(desk,desk<4,degree(q?2:1),desk>=4?12:7,desk==0?64:48,1);
+   if(desk>=0)note(desk,desk<4,degree(q?2:1),desk>=4?12:7,(desk==0?64:48)*strength/256,1);
   }
  }
  missing=saved;active_note=old;rng=seed;for(int i=0;i<6;i++)rr[i]=seq[i];
@@ -443,14 +462,31 @@ static void movement175(int t){
 static void tick(void){
  if(queued_count&&(!PART.quant||position%grids[PART.quant]==0))apply_keys();
  if(position>=length){cycle++;rewind_tracks();}
+ if(moMode&&phrase!=130){if(moSpan!=((bar<<moSpeed)/2))motion(moMode,moSpeed,moDepth,moSmooth);motionTick();}
  if(!(position%6)&&density!=rhythmTarget){density=rhythmTarget;for(int z=0;z<3;z++)due125[z]=0;}
- advance15();sameCount=0;num17=0;
+ sameCount=0;num17=0;
  if(fillDir&&fillAt>=fillLen)fillAt=0;
  if(fillWait&&position%6==0){
-  fillDir=fillWait;fillWait=fillAt=0;fillLen=meter120[phrase-1];redraw++;
+  fillDir=fillWait;fillWait=fillAt=0;fillLen=(pvOn||custom20)?bar:meter120[phrase-1];redraw++;
  }
+ if(pvOn||custom20){
+  int match=nk==pvKeys;
+  for(int j=0;j<nk&&match;j++)if(keys[j]!=pvChord[j])match=0;
+  while(pvCursor<(pvOn?pvCount:le20(custom20+1))){
+   const u8 *q=(pvOn?pvData[pvSlot]:custom20+27)+pvCursor*10;
+   if(pv14(q)>position)break;
+   pvCursor++;
+   if(!nk||pv14(q)!=position||!PART.level[q[2]])continue;
+   active_note=q[8]>>1;
+   note(q[2],q[8]&1,pvOn&&match?q[3]:degree(q[9]>>3),pv14(q+4),pv14(q+6),q[9]&7);
+  }
+  active_note=0;goto finish201;
+ }
+ advance15();
+
  int hit=0,all=0,desk13=-1,activeBow13=1,gate13=0;
- int dance=dance_play16();
+ 
+ 
  for(int i=0;i<4;i++){
    if(i<3&&due125[i]&&position>=due125[i]){
      due125[i]=0;
@@ -460,7 +496,7 @@ static void tick(void){
    }
    while(remaining[i]&&pattern_scale(rd(track[i])&1023)<=position){
      u32 e=rd(track[i]);track[i]+=4;remaining[i]--;
-     if(dance&&i>=2)continue;
+     
      int d=(e>>20)&15,g=(e>>10)&1023,a=(e>>24)&15;
      if(d==15)continue;
      int pp=e&1023;
@@ -469,7 +505,7 @@ static void tick(void){
          int b=meter120[phrase-1];
          if(phrase==110||(remaining[i]<total[i]-1&&((rd(track[i]-8)&1023)/b==pp/b)))continue;
        }
-       g=long125(i,pp,track[i],remaining[i]);if(density==-2&&i<3)a=4;
+       g=long125(i,pp,track[i],remaining[i]);if(density==-2&&i<3&&a!=1&&a!=3)a=4;
      }
      if(density>0&&i<3&&a!=1&&a!=3){
        int b=pp%meter120[phrase-1],gap=remaining[i]?(int)(rd(track[i])&1023)-pp:pattern_scale(1)+12;
@@ -489,16 +525,30 @@ static void tick(void){
          level125[i]=(i==0?62:i==1?45:57);if(g>=step)g=step-1;
        }
      }
-     int pitch=writtenPitch(e,i);g=clamp(pattern_scale(g),1,8192);
+     int pluck=(a==1||a==3)&&(e>>29)==4;
+     int amount=moMode?moAmount:variation*256;
+     int strength=256;
+     if(pluck){
+       int layer=pp?((pp/6+i+phrase)%4):0;
+       strength=clamp(amount+256-256*layer,0,256);
+       if(strength<8)continue;
+     }
+     int pitch=writtenPitch(pluck?e&0x1fffffffu:e,i);g=clamp(pattern_scale(g),1,8192);
      if(a==5||a==6)g=clamp(g/(a==5?3:2),1,8192);
-     active_note=a;hit=1;
+     active_note=a;
      int accent=(a==2||a==3||a==7||a==8)?C[ACC]:0;
      int level=(i==0?83:i==1?60:i==2?76:69)+accent;
      if(e&(1u<<28))level=level*3/4;
+     if(pluck){
+       static const u8 gainP[]={98,109,66,79,98,87,91,58,68,101};
+       int f=fam20[phrase-1];
+       level=(gainP[f]+(i==3?9:-6)+(a==3?5:-5))*strength/256;
+     }
      if(hsize&&i<2&&pitch==hcolour)level+=9;
      if(hsize==5&&i==0&&pitch==harm[4])level+=8;
      if(morph15){if(!shape15(i,pp,&g,&a,&level)){active_note=0;continue;}active_note=a;}
      if(PART.role[i]<2&&PART.level[i]&&(!PART.role[i]||reinforce)){
+        if(audible14(i))hit=1;
         if(i<3&&desk13<0&&audible14(i)){desk13=i;activeBow13=a!=1&&a!=3;gate13=g;}
         note(i,a!=1&&a!=3,pitch,g,level,3);
      }
@@ -530,15 +580,21 @@ static void tick(void){
    note(k+4,0,writtenPitch(e,k+4),pattern_scale(wg),level,3);
   }
  }
- if(!dance&&hit&&(all||!t)){
-   if(C[LEVEL]&&reinforce>80&&(!C[PLACE]||(C[PLACE]==1?position%48!=0:position%48==0))){
-     note(C[LAYER]?C[LAYER]-1:2,1,degree(0),16,12+C[LEVEL]/2,1);
-     note(3,1,keys[0],14,12+C[LEVEL]/2,1);
+ // Layer on existing attacks only. Preserve desk gates and voice priority.
+ if(hit&&C[LEVEL]&&reinforce&&
+    (C[PLACE]==0?(all||!t):C[PLACE]==1?t%24!=0:t%24==0)){
+   int gain=(C[LEVEL]*(64+reinforce)+160)/320;
+   int section=C[LAYER];
+   if(gain){
+     if(section!=4)note(section?section-1:2,1,degree(0),16,gain,1);
+     if(!section||section==4)note(3,1,keys[0],14,gain,1);
    }
  }
  if(extras&&(C[EXPOS]==2?position%12==0:position%24==(C[EXPOS]?0:12))&&((position/24*37+phrase*13+cycle*17)%127)<extras)
    note(1,1,degree(C[EXDIR]==1?2:C[EXDIR]==2?1:1+(position/24)%2),7,(20+extras/3)*C[EXLV]/64,1);
- fill15();if(fillDir){run17();fillAt++;}else {doubles17();movement175(t);}position++;
+ fill15();
+finish201:
+ if(fillDir){run17();fillAt++;}else {doubles17();movement175(position%bar);}position++;
 }
 static int sample(Voice *v){
  if(v->wait){v->wait--;return 0;}u32 j=v->pos>>14;int l,r;
@@ -555,20 +611,18 @@ static int sample(Voice *v){
    if(v->d.n<j+2){v->left=v->right;v->right=next(&v->d);}
    l=v->left;r=v->right;
  }
- int x=l+(((r-l)*(int)(v->pos&(Q-1)))>>14);int mod=0;
+ int x=l+(((r-l)*(int)(v->pos&(Q-1)))>>14);
  if(v->part<4){
-  int bow=v->slot>=0;
-  if(bow&&v->age>=44*C[VWAIT])mod=vib[v->part];
   if(v->cross127){
    u32 at=v->previous127;if(at>=13330*Q)at-=(13330-7167)*Q;
    const s16 *src=sustain[v->slot]+(at>>14);
    int old=src[0]+(((src[1]-src[0])*(int)(at&(Q-1)))>>14);
    x+=((old-x)*v->cross127)>>7;v->cross127--;
-   v->previous127=at+clamp((int)v->inc+mod,6889,9742);
+   v->previous127=at+clamp((int)v->inc,6889,9742);
   }
   
  }
- v->age++;v->pos+=clamp((int)v->inc+mod,6889,9742);
+ v->age++;v->pos+=clamp((int)v->inc,6889,9742);
  if(v->gate){v->gate--;v->env+=v->attack;if(v->env>32767)v->env=32767;}
  else if((v->env-=(v->fade?v->fade:v->release))<=0){v->active=0;return 0;}
  int gain=v->amp>>6;
@@ -613,7 +667,6 @@ static void prepareVoice(Voice *v,int frames){
   int b=v->slot>=0;
   v->attack=clamp(1+(((atk[b]*v->shape>>7)*(129+reinforce))>>8),1,1700);
   v->release=clamp(rel[b],1,512);
-  g=g*(128-trem[t])/128;
   if(v->art!=13&&phrase!=130&&t==1)g=g*clamp((reinforce-8)*3,0,127)/127;
   if(v->art!=13&&phrase!=130&&t==0)g=g*clamp(reinforce-76,0,51)/51;
  }else if(v->art==13){g=g*(110+(reinforce*18>>7))>>7;}else if(t==4)g=g*(phrase==130?horn126(reinforce):clamp((reinforce-36)*4,0,127))/127;
@@ -637,7 +690,7 @@ static void prepareVoice(Voice *v,int frames){
  }
  if(morph15&&v->prio==1&&!v->held&&v->release<20)v->release=20;
  // Continuous pp to ff, ramped by the existing per-sample delta.
- int goal=g*PART.level[t]*(940+2*(reinforce/3))/100;
+ if(t<4&&v->slot<0)g=g*pizzLevel/100;int goal=g*PART.level[t]*(940+2*(reinforce/3))/100;
  // Retire muted winds only after the previous gain ramp has finished.
  if((t>=4||!audible14(t))&&!goal&&v->amp>=0&&v->amp<1024&&(!audible14(t)||!PART.level[t]||(phrase==130?reinforce:base)<=(phrase==130?(t==4?0:76):(t==4?36:101)))){
    tail(v);v->active=0;v->gate=0;v->delta=0;return;

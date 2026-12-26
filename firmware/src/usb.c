@@ -122,12 +122,12 @@ static struct {
 #endif
 
 static struct {
-    uint8_t up, config, pend_addr, has_pend_addr, e0_tx, e0_zlp;
+    volatile uint8_t up, config; uint8_t pend_addr, has_pend_addr, e0_tx, e0_zlp;
     const uint8_t *e0_src;
     uint16_t e0_left;
     uint32_t resets, setups, rx_pkts, tx_pkts, sof_seen, timeouts, no_sof;
     uint32_t suspends, max_gap, retries, frame_stalls;   /* diagnostics: suspend events, longest run of polls without SOF */
-    uint16_t frame, frame_same;  /* last SOF frame number and how long it has not moved (x 10 ms) */
+    volatile uint16_t frame, frame_same;  /* last SOF frame number and how long it has not moved (x 10 ms) */
     uint8_t detached;            /* usb_detach() was called: no retry */
     volatile uint8_t suspended;  /* bus idle > 3 ms (unplugged or host asleep): the UI hides "USB" */
     uint8_t last_setup[8];
@@ -609,7 +609,7 @@ static void ep0_service(void)
     case 0x0009:                                        /* SET_CONFIGURATION: 0 or 1 only */
         if (s[2] > 1u)
             goto stall;
-        usb.config = s[2];
+        usb.frame_same = 0; usb.config = s[2];
         if (usb.config == 1u)
             ep1_config();
         else
@@ -621,7 +621,7 @@ static void ep0_service(void)
 #endif
         goto ack;
     case 0x8008:
-        e0_send(&usb.config, 1, wlength);
+        e0_send((const uint8_t *)&usb.config, 1, wlength);
         return;
     case 0x8000:
     case 0x8100:
@@ -1268,7 +1268,7 @@ static void usb_poll(void)                              /* TIMER5 ISR, 2 kHz */
     if (iu & 0x04u) {                                   /* bus reset */
         usb.resets++;
         sie_wr(S_FADDR, 0);
-        usb.config = 0;
+        usb.frame_same = 0; usb.config = 0;
         usb.suspended = 0;
         mo_r = mo_w;                                    /* nothing stale for the next host */
         usb.sx_on = 0;
@@ -1338,12 +1338,33 @@ static void usb_start(void)                             /* boot, or main-loop re
  * later still enumerates. */
 static void usb_retry(uint32_t now_ms)
 {
+    // Reattach once per stall. Never repeat a bank command or interrupt OTA.
     static uint32_t t;
-    if (usb.up || usb.detached || now_ms - t < 1000u)
+    static uint8_t pending, attempted;
+    if (usb.detached || usb.ota_req || usb.uboot_req || sx_ready || sx_busy) return;
+    if (pending) {
+        if (now_ms - t < 120u) return;
+        pending = 0;
+        t = now_ms;
+        usb.retries++;
+        usb_start();
         return;
+    }
+    if (usb.up && usb.config && usb.frame_same < 10u) {
+        t = now_ms;
+        attempted = 0;
+        return;
+    }
+    if (usb.up && attempted) return;
+    if (now_ms - t < (usb.up ? 6000u : 1000u)) return;
+    attempted = usb.up;
+    usb.up = 0;
+    fm1_usb_off();
+    usb.config = usb.suspended = usb.frame_same = 0;
+    usb.e0_tx = usb.has_pend_addr = usb.rx_pend = usb.sx_on = 0;
+    mo_r = mo_w; so_r = so_w; sx_collect = 0;
     t = now_ms;
-    usb.retries++;
-    usb_start();
+    pending = 1;
 }
 
 static void usb_detach(void)

@@ -1,5 +1,35 @@
-GESTURE 1.7.5 English
+GESTURE 2.1 | PIZZICATO EDITION
+
+Installation resets all 129 scores. Save custom work before installing.
+
+PIZZICATO LEVEL
+Select 110, Movement 3. Open ENV page 2 and turn K3. Compare 0% (mute), 100% (default) and 200% (boost). This global setting follows phrase changes and resets on restart. In the web editor look for Pizzicato Level under Effects.
+
+MOTION QUICK TEST
+Select 129 Momentum. Set internal tempo to 96 BPM. Hold an A minor chord for at least 10 seconds.
+Press LFO. Set K1 Rise, K2 1 bar, K3 Movement 3, K4 15%. Watch Original, Movement 1, Movement 2 and Movement 3 on LFO or HOME 2. Listen for cello accents and bass responses. Try Fall, Wave and Random. Slot 130 is free play without Motion.
+In Orchestra, set Motion and click Play on FM-1. The hardware status line follows the active movement. While previewing, change the settings from either side. Motion controls are live and are not written into the score.
+Compare 110 and Deep Space. Check USB audio, sustained chords and fills before using this build on stage.
+
+Use the editor included here with this build. The bank layout differs from the original 2.0.2.
+Select Momentum in the family menu. SELECT cycles through 129, 026, 027, 029, 034, 064, 065, 090 and 092, then 130 Held Chord in Free Play.
+In the editor choose Originals 2.0.2 from the Family menu to hear the eight previous presets. Restore Original GESTURE restores the 2.1 factory scores.
+USB connection test
+Installing this build resets all 129 scores. Save custom work before installing.
+If Windows cannot see FM-1 GESTURE, do not start an update. Close MIDI apps, switch the FM-1 off, connect USB directly, then switch it on and check detection.
+After installation close the installer. Open only one copy of the included editor in Chrome or Edge. Allow MIDI with SysEx. Click Connect to my FM-1.
+Check the slot and title. Leave it connected for a minute, then try Play on FM-1. Stop before any write.
+If USB drops, wait ten seconds and click Connect again. Check the current slot before sending anything. Never unplug during a bank write or firmware installation.
+Automatic retries in the editor are limited to reading during connection. A failed write is never automatically repeated.
+
+GESTURE 2.1 English
 Orchestral Phrase Synthesizer for M-VAVE FM-1
+
+IMPORT PLAYBACK UPDATE
+This installer resets the 129 scores. Save your edited scores in the editor before installing. To repeat the test, choose slot 35 on the FM-1 and send SCI-FI / Deep Space again. Select 36 and check the title at 35. Return to 35, play a chord and tap OCT- or OCT+ to change the doubling. Hold either key for 400 ms for a fill. Change chords while holding it, then release. For Motion, try Rise with one bar per step, depth 3 and Layers at 114. The editor uses the same 2.0 transfer protocol.
+
+BANK MANAGER TEST BUILD
+This build has been tested offline only. Installing or reinstalling it initializes the 129 factory scores. Keep copies of your work in the editor. Do not rely on the FM-1 as your only backup.
 
 BEFORE YOU INSTALL
 This is custom firmware for the M-VAVE FM-1 only. Installation replaces the current firmware. Back up your settings and keep a working installer for your current firmware. Other firmware may overwrite saved data. Recovery may require a hardware programmer if installation fails. The software is provided without warranty.
@@ -24,9 +54,29 @@ LIVE CONTROLS
 REC toggles CHORD HOLD. Play another chord to replace the held chord.
 Tap OCT- or OCT+ to change octave doubling. Press both to reset. Hold either for 400 ms to start a descending or ascending fill on the next sixteenth note. Keep holding to repeat. Change chords while playing. Release to return to the ongoing phrase. Hold a chord or enable CHORD HOLD to keep playing after release.
 MiniLab 3 pads 1 and 2 mirror OCT- and OCT+ without Shift. They use notes 36 and 37 on MIDI channel 10. Keep the keyboard on a different channel. The pads do not play those notes on channel 10.
-SEL sets tempo, sync, MIDI channel and transport. FX opens Live Jam. ENV sets attack and release. LFO controls vibrato and tremolo. ARP opens GRIDS. GLO controls EQ and stereo width.
+SEL sets tempo, sync, MIDI channel and transport. FX opens Live Jam. ENV sets attack and release. LFO opens Motion. FX 8/8 opens the stereo ping-pong delay. ARP opens GRIDS. GLO controls EQ and stereo width.
 EDIT opens the mixer. K1 selects a section, K2 sets level, K3 sets reverb send and K4 sets pan. Press a section button repeatedly or turn SELECT to change pages.
 Tap SAVE and wait for confirmation. Hold SAVE for two seconds and follow the prompt to reset the selected phrase's FX. Release notes before saving.
 
-PACKAGE CONTENTS
-Screen Preview.html shows simulated screens. The three CSV files list phrases, mix settings and FX presets. The source archive includes license files. SHA256.txt lists checksums. The English edition uses the same phrase numbers and musical data as the French edition.
+MOTION
+Press LFO. Turn K1 to select Off, Rise, Fall, Wave or Random. K2 sets the time per step from half a bar to eight bars. K3 sets the highest movement (1 to 3). K4 smooths changes in the added notes. Try phrase 110 at 96 BPM, Wave, 2 bars, depth 3, Smooth 35%. Change chords while playing. Turn HOME 2 K1 to resume manual control. Motion is a live setting and starts off after power-up. Held Chord stays unsequenced.
+
+LAYERS
+For the 129 phrases, raise Layers from the low strings to bring in violas above 8, horn above 36, violins above 76 and oboe above 101. Which notes enter depends on the score and mix.
+
+LAYERING UPDATE
+Press FX to reach Layers. K1 controls reinforcement. K2 selects Cellos + Basses or a single string section. K3 places the doubles on accented attacks and bar starts (Accents), between beats (Offbeats), or on beats (On beats). K4 adjusts the doubling level. No extra attack is created in a rest. Zero reinforcement or zero doubling disables these notes. Violas enter above 8 and violins above 76. The held chord has no rhythmic layering.
+ 
+STEREO DELAY
+Press FX until page 8/8. K1 sets Mix, K2 selects the beat division, K3 sets Feedback and K4 sets Width. The effect follows the tempo. Start with 40%, dotted eighth (1/8 D), 48% and 78%. Set Mix to zero to bypass the delay. Older settings start with Mix at zero. Delay settings apply across sections on the FM-1.
+
+BANK MANAGER
+After the FM-1 restarts, close the installer. Select 35 on the FM-1. Set internal tempo to 96 BPM and disable Hold. Open GESTURE-Web-Editor.html in Chrome or Edge and allow Web MIDI with SysEx. Click Connect to my FM-1. The output comes from the FM-1 while connected. Use MIDI channel 1 or Omni.
+
+1. Choose SCI-FI and Deep Space. Click Play on FM-1 and try different chords. This step uses temporary memory.
+2. Stop, release all notes and wait for silence. Click Send to FM-1. Check the destination number and both titles before confirming. Do not use the controls or disconnect until the readback is verified.
+3. Try another slot and return to 110. After verification, power cycle to check persistence. The saved score follows played chords. It keeps the destination family. This transfers a score, not a complete mix or a recording.
+4. Restore Original Phrase resets just the selected score. Restore Original GESTURE replaces all 129 scores in five groups. If interrupted during a full restore, reconnect and run that restore again. Slot 130 stays outside the bank.
+5. If a group is full, select another destination or a shorter score. If verification fails, reconnect and check the slot before retrying. Close the editor before using any installer.
+
+The factory CSV files and Screen Preview describe the original content. SHA256.txt lists checksums.

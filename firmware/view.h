@@ -1,8 +1,8 @@
-static const char *const titlesEN[]={"Dark Gate", "Dark Gate II", "Rising Threat", "Rising Threat II", "Backlight", "Backlight II", "Verdict", "Verdict II", "Night Hunt", "Night Hunt II", "The Trap", "The Trap II", "Last Warning", "Last Warning II", "Rampart", "Rampart II", "Fracture", "Fracture II", "Ashes", "Ashes II", "Under Strain", "Under Strain II", "Rockfall", "Rockfall II", "Witness", "Witness II", "Face to Face", "Face to Face II", "Storm Ahead", "Storm Ahead II", "Ultimatum", "Ultimatum II", "Iron Gate", "Iron Gate II", "Banners High", "Banners High II", "Banners High III", "Crossing", "Crossing II", "Crossing III", "Citadel", "Citadel II", "Citadel III", "Dawn Victory", "Dawn Victory II", "Dawn Victory III", "Grand Ride", "Grand Ride II", "Grand Ride III", "Passage", "Passage II", "Passage III", "March Home", "March Home II", "March Home III", "Hill Fires", "Hill Fires II", "Hill Fires III", "Final Charge", "Final Charge II", "Final Charge III", "Beyond Pass", "Beyond Pass II", "Beyond Pass III", "Coronation", "Coronation II", "Coronation III", "Dusk Letter", "Dusk Letter II", "Dusk Letter III", "Closer", "Closer II", "Closer III", "Far from Ball", "Far from Ball II", "Far from Ball III", "Open Room", "Open Room II", "Open Room III", "Memory", "Memory II", "Memory III", "New Season", "New Season II", "New Season III", "After Rain", "After Rain II", "After Rain III", "The Promise", "The Promise II", "The Promise III", "Soft Words", "Soft Words II", "Soft Words III", "Last Dance", "Last Dance II", "Last Dance III", "Hands Free", "Hands Free II", "Hands Free III", "Soft Steps", "Before Silence", "Wall Shadow", "Low Pulse", "False Alarm", "Relay Race", "Sharp Turn", "Chase in 7/8", "Double Pulse", "Last Hurdle", "Pizz Waltz", "Two Part Jig", "Minuet", "Light Bourree", "Court Dance", "Tag", "A Wink", "On Tiptoe", "Offbeat", "Small Slip", "Calm Horizon", "Morning Light", "Still Mirror", "Breath", "Door Ajar", "Cloudy Glass", "Flicker", "In the Fog", "Momentum", "Held Chord"};
+static const char *const titlesEN[]={"Dark Gate", "Dark Gate II", "Rising Threat", "Rising Threat II", "Backlight", "Backlight II", "Verdict", "Verdict II", "Night Hunt", "Night Hunt II", "The Trap", "The Trap II", "Last Warning", "Last Warning II", "Rampart", "Rampart II", "Fracture", "Fracture II", "Ashes", "Ashes II", "Under Strain", "Under Strain II", "Rockfall", "Rockfall II", "Witness", "Pursuit", "Iron Pulse", "Face to Face II", "Running Shadows", "Storm Ahead II", "Ultimatum", "Ultimatum II", "Iron Gate", "The Chase", "Banners High", "Banners High II", "Banners High III", "Crossing", "Crossing II", "Crossing III", "Citadel", "Citadel II", "Citadel III", "Dawn Victory", "Dawn Victory II", "Dawn Victory III", "Grand Ride", "Grand Ride II", "Grand Ride III", "Passage", "Passage II", "Passage III", "March Home", "March Home II", "March Home III", "Hill Fires", "Hill Fires II", "Hill Fires III", "Final Charge", "Final Charge II", "Final Charge III", "Beyond Pass", "Beyond Pass II", "Dark Engine", "Last Stand", "Coronation II", "Coronation III", "Dusk Letter", "Dusk Letter II", "Dusk Letter III", "Closer", "Closer II", "Closer III", "Far from Ball", "Far from Ball II", "Far from Ball III", "Open Room", "Open Room II", "Open Room III", "Memory", "Memory II", "Memory III", "New Season", "New Season II", "New Season III", "After Rain", "After Rain II", "After Rain III", "The Promise", "Rising Storm", "The Promise III", "Final Escape", "Soft Words II", "Soft Words III", "Last Dance", "Last Dance II", "Last Dance III", "Hands Free", "Hands Free II", "Hands Free III", "Soft Steps", "Before Silence", "Wall Shadow", "Low Pulse", "False Alarm", "Relay Race", "Sharp Turn", "Chase in 7/8", "Double Pulse", "Last Hurdle", "Pizz Waltz", "Two Part Jig", "Minuet", "Light Bourree", "Court Dance", "Tag", "A Wink", "On Tiptoe", "Offbeat", "Small Slip", "Calm Horizon", "Morning Light", "Still Mirror", "Breath", "Door Ajar", "Cloudy Glass", "Flicker", "In the Fog", "Momentum", "Held Chord"};
 // SPDX-License-Identifier: GPL-3.0-only
 #include "screen.h"
 static const char *sections[]={"HOME","FX","SEL","ENV","LFO","EDIT","GLO","ARP"};
-static const char *family[]={"Dramatic","Epic","Romantic","Suspense","Action","Classical & Dance","Playful","Reflective","Mystery","Test","Free Play"};
+static const char *family[]={"Dramatic","Epic","Romantic","Suspense","Action","Classical & Dance","Playful","Reflective","Mystery","Momentum","Free Play"};
 static const char *gridname[]={"Native","1/2","1/4","1/8","1/8.","1/8T","1/16","1/32"};
 static const char *players[]={"All","Violin","Viola","Cello","Bass","Horn","Oboe"};
 static const char *arts[]={"Bowed","Pizz","Accent","Pizz +","Legato","Spicc.","Stacc.","Marc.","Sforz.","Cresc.","Trem.","Decresc.","Tenuto"};
@@ -20,18 +20,23 @@ static void text(const char *s){
 static void num(int n){if(n<0){ch('-');n=-n;}if(n>=10)num(n/10);ch('0'+n%10);}
 static void ident(int n){if(n<100)ch('0');if(n<10)ch('0');num(n);}
 static void display_value(int n){
+ if(n==PZLEV){num(pizzLevel);ch('%');return;}if(n==MM){text(phrase==130?"Off":(const char*[]){"Off","Rise","Fall","Wave","Random"}[moMode]);return;}
+ if(n==MS){text((const char*[]){"1/2 bar","1 bar","2 bars","4 bars","8 bars"}[moSpeed]);return;}
+ if(n==MD||n==MF){num(n==MD?moDepth:moSmooth);return;}
  if(n>=MX15){int k=n-MX15;if(k==2)text(map15[k]?"FREE":"STYLE");else{num(map15[k]);ch('%');}return;}
  if(n==CHOR){text(C[n]?"ON":"OFF");return;}
  if(n==EQ||n==SYNC||n==READ){text(n==EQ?(C[EQ]?"On":"Off"):n==SYNC?(external?"MIDI":"Internal"):running?"Play":"Stop");return;}
- if(n==LAYER||n==VTGT||n==TTGT){text(players[C[n]]);return;}
+ if(n==VTGT){text((const char*[]){"1/16","1/8","1/8 D","1/4","1/8 T"}[C[n]]);return;}
+ if(n==LAYER){text(C[n]?players[C[n]]:"Vc + Bass");return;}
+ if(n==PLACE){text((const char*[]){"Accents","Offbeats","On beats"}[C[n]]);return;}
  if(n==HALL){text(C[n]==0?"Chamber":C[n]==1?"Concert":"Cinema");return;}
  if(n==CHANNEL&&!C[n]){text("All");return;}
- if(n==TWAVE){text(C[n]==0?"Tri":C[n]==1?"Square":"Ramp");return;}
+ 
  if(n>=LO&&n<=HI){if(C[n]>0)ch('+');num(C[n]);text(" dB");return;}
  if(n<NC){num(C[n]);return;}
  u32 e=current_event();
  switch(n){
- case VARI:if(phrase==130){text("Held Chord");break;}text((const char*[]){"Original","Movement 1","Movement 2","Movement 3"}[variation]);break;case PROF:text((const char*[]){"Chamber","Symphonic","Cinematic","Powerful","Dream"}[profile]);break;case JAM:num(intensity);break;case DENS126:text(phrase==130?"Fixed":(const char*[]){"Minimal","Light","Original","Dense","Intense"}[rhythmTarget+2]);break;case EXTRA:num(extras);break;case WET:num(wet);break;
+ case VARI:if(phrase==130){text("Held Chord");break;}text((const char*[]){"Original","Movement 1","Movement 2","Movement 3"}[moMode?moTarget:variation]);break;case PROF:text((const char*[]){"Chamber","Symphonic","Cinematic","Powerful","Dream"}[profile]);break;case JAM:num(intensity);break;case DENS126:text(phrase==130?"Fixed":(const char*[]){"Minimal","Light","Original","Dense","Intense"}[rhythmTarget+2]);break;case EXTRA:num(extras);break;case WET:num(wet);break;
  case BASE:num(base);break;case TEMPO:num(bpm);break;
  case GRID:text(gridname[PART.grid]);break;case QUANT:text(PART.quant?gridname[PART.quant]:"Direct");break;
  case PARTNO:text(players[part+1]);break;case ROLE:if(PART.role[part]>=2){text("Double ");text(players[PART.role[part]-1]);}else text(PART.role[part]?"Layers":"Written");break;
@@ -71,10 +76,10 @@ static void describe(void){
    place(15,0,1,GOLD,16,235);text("CHORD HOLD");px[15]=235-widthOf(15);
  }
  if(!mode){
-  int start=phrase;
-  if(phrase!=130&&phrase>1&&familie(phrase-1)==familie(phrase))start--;
-  if(phrase!=130&&start>1&&(start+2>130||familie(start+2)!=familie(phrase))&&familie(start-1)==familie(phrase))start--;
-  focus=phrase-start;
+  int pos=indexM(phrase),start=pos;
+  if(pos&&familie(orderM[pos-1])==familie(phrase))start--;
+  if(start>0&&(start>=128||familie(orderM[start+2])!=familie(phrase))&&familie(orderM[start-1])==familie(phrase))start--;
+  focus=pos-start;
   place(0,14,62,GOLD,20,228);text(family[phrase==130?10:familie(phrase)]);
   beats15=phrase==130?0:meter120[phrase-1]==84?7:meter120[phrase-1]/24;
   if(beats15){
@@ -82,17 +87,17 @@ static void describe(void){
    place(6,x,61,SAND,16,x+33);text(beats15==7?"7/8":beats15==3?"3/4":"4/4");
    limit[0]=x-4;while(scale[0]>10&&widthOf(0)>limit[0]-14)scale[0]--;
   }
-  for(int j=0;j<3&&start+j<=130&&familie(start+j)==familie(phrase);j++){
-   place(j+1,19,93+j*29,PAPER,16,223);ident(start+j);text(" · ");text(titlesEN[start+j-1]);
+  for(int j=0;j<3&&start+j<130&&familie(orderM[start+j])==familie(phrase);j++){int numM=orderM[start+j];
+   place(j+1,19,93+j*29,PAPER,16,223);ident(numM);text(" · ");text(names201[numM-1][0]?names201[numM-1]:titlesEN[numM-1]);
    while(scale[j+1]>9&&widthOf(j+1)>204)scale[j+1]--;
    py[j+1]+=(16-scale[j+1])/2;
   }
   place(4,15,192,SAND,13,229);if(phrase!=130&&rhythmTarget){text(rhythmTarget>0?"Rhythm +":"Rhythm -");text(rhythmTarget==2||rhythmTarget==-2?"100 %":"50 %");}else text("SELECT · 130 slots");
   place(5,15,210,SAND,13,229);text("ALGORITHM · Family");
  }else{
-  const Menu *m=menus+(!page&&sub?18:firstpage[page]+sub);
+  const Menu *m=menus+menuIndex();
   place(0,14,62,GOLD,20,184);text(page==EDIT&&sub==3?"Notes & Art.":m->name);if(widthOf(0)>167)scale[0]=16;
-  place(1,0,66,SAND,13,230);text(sections[page]);if(countpages[page]>1){ch(' ');num(sub+1);ch('/');num(countpages[page]);}px[1]=226-widthOf(1);
+  place(1,0,66,SAND,13,230);text(pvOn?"PREVIEW":sections[page]);if(countpages[page]>1){ch(' ');num(sub+1);ch('/');num(countpages[page]);}px[1]=226-widthOf(1);
   limit[0]=px[1]-3;if(widthOf(0)>limit[0]-14)scale[0]=16;
   if(mode==2){
    focus=strip;
@@ -116,7 +121,7 @@ static void describe(void){
    }
    place(10,14,209,SAND,13,230);
    if(page==MAP15){text(phrase==130?"Held chord · Off":(!map15[3]||(map15[0]==50&&map15[1]==50))?"Original":map15[2]?"FREE · Open":"STYLE · Family");}
-   else if(page==FX){ident(phrase);text(" · ");text(titlesEN[phrase-1]);}else if(phrase==130&&((page==EDIT&&sub)||(page==FX&&(sub==2||sub==4))))text("Free play · No pattern");else if(page==EDIT&&sub>=2)text(players[part+1]);else if(!page){ident(phrase);text(" · ");text(titlesEN[phrase-1]);}else if(page!=SEL){text("SELECT · Next page");}
+   else if(page==FX){ident(phrase);text(" · ");text(custom20?(const char*)custom20+3:titlesEN[phrase-1]);}else if(phrase==130&&((page==EDIT&&sub)||(page==FX&&(sub==2||sub==4))))text("Free play · No pattern");else if(page==EDIT&&sub>=2)text(players[part+1]);else if(!page){ident(phrase);text(" · ");text(custom20?(const char*)custom20+3:titlesEN[phrase-1]);}else if(page==LFO&&moMode&&phrase!=130){display_value(VARI);}else if(page!=SEL){text("SELECT · Next page");}
   }
  }
  if(!notice&&(fillDir||fillWait||octLabel)){

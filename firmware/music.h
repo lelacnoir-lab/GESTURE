@@ -25,13 +25,16 @@ static void doubles17(void){
  }
  active_note=old;missing=saved;rng=seed;for(int t=0;t<6;t++)rr[t]=seq[t];
 }
+static int imported201(int t){
+ if(pvOn||custom20)return (desks201>>t)&1;
+ return t>=4?counts120[t-4]:total[t];
+}
 static int can172(int t){
  if(!PART.level[t])return 0;
  int r=base<reinforce?base:reinforce;
- if(t>=4)return counts120[t-4]&&r>(t==4?36:101);
+ if(t>=4)return imported201(t)&&r>(t==4?36:101);
  if(PART.role[t]==1&&!r)return 0;
- if(PART.role[t]>=2){if(!total[PART.role[t]-2])return 0;}
- else if(!total[t])return 0;
+ if(!imported201(PART.role[t]>=2?PART.role[t]-2:t))return 0;
  return t>=2||r>(t?8:76);
 }
 static int pitch172(int t,int k){

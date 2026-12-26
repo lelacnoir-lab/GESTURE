@@ -24,15 +24,15 @@
 23;Rockfall;50;-12;131;20;103
 24;Rockfall II;50;-26;128;39;119
 25;Witness;50;-27;109;14;135
-26;Witness II;50;-31;132;38;120
-27;Face to Face;50;-22;146;28;110
+26;Pursuit;50;-30;114;47;135
+27;Iron Pulse;50;-30;114;47;135
 28;Face to Face II;50;-28;147;50;103
-29;Storm Ahead;50;-37;130;13;149
+29;Running Shadows;50;-30;114;47;135
 30;Storm Ahead II;50;-11;126;19;116
 31;Ultimatum;50;-41;145;25;113
 32;Ultimatum II;50;-40;107;37;98
 33;Iron Gate;50;-37;138;19;138
-34;Iron Gate II;50;-50;110;45;113
+34;The Chase;50;-30;114;47;135
 35;Banners High;50;-16;122;20;140
 36;Banners High II;50;-45;143;37;119
 37;Banners High III;50;-10;134;50;137
@@ -62,8 +62,8 @@
 61;Final Charge III;50;-38;100;44;119
 62;Beyond Pass;50;-46;135;37;105
 63;Beyond Pass II;50;-20;116;13;116
-64;Beyond Pass III;50;-44;143;48;112
-65;Coronation;50;-37;129;33;107
+64;Dark Engine;50;-30;114;47;135
+65;Last Stand;50;-30;114;47;135
 66;Coronation II;50;-40;118;29;100
 67;Coronation III;50;-13;115;46;131
 68;Dusk Letter;50;-50;121;39;130
@@ -88,9 +88,9 @@
 87;After Rain II;50;-36;125;32;116
 88;After Rain III;50;-30;148;16;138
 89;The Promise;50;-43;145;25;130
-90;The Promise II;50;-14;139;15;122
+90;Rising Storm;50;-30;114;47;135
 91;The Promise III;50;-49;141;48;106
-92;Soft Words;50;-21;122;50;125
+92;Final Escape;50;-30;114;47;135
 93;Soft Words II;50;-38;128;30;117
 94;Soft Words III;50;-48;125;12;118
 95;Last Dance;50;-22;125;11;115
