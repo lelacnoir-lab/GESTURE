@@ -207,8 +207,8 @@ The build script expects the external Jieli PI32V2 Linux toolchain archive at `/
 
 **English ZIP · SHA-256**
 
-`7658fc53edccfbf1cac9b4835649ef7c3d7c735b144bd5722b18ab84c249386a`
+`d548683be03999c37c0f674b8d93e7e9156834a54160f6a59c51476fce6d5b22`
 
-Private development snapshot. Tested on the FM-1. Review redistribution rights for the sample bank, artwork and third-party components before publication.
+Tested on the M-VAVE FM-1. Sample credits are included in both the English download and its source archive.
 
 </details>

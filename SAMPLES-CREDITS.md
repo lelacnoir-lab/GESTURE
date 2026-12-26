@@ -1,6 +1,6 @@
 # GESTURE · Sample credits
 
-**English edition 1.7.5 · M-VAVE FM-1**
+**English edition 2.1 · M-VAVE FM-1**
 
 The GESTURE team designed the six-section bank, selected and blended recordings, shaped the sound and adapted playback for the FM-1. The underlying recordings come from the libraries credited below. The processing does not replace the original credits.
 
@@ -21,10 +21,10 @@ The GESTURE team designed the six-section bank, selected and blended recordings,
 | French horn | VSCO 2 CE F horn and SSO horn sustains, subject to the separate notice above |
 | Oboe | Sonatina oboe and VSCO 2 CE oboe recordings |
 
-Depending on the section, the production process included selecting takes, trimming, pitch and time alignment, level matching, crossfading attacks and sustains, filtering, looping, resampling and compression. The firmware embeds the processed bank in [assets.h](firmware/assets.h).
+Depending on the section, the production process included selecting takes, trimming, pitch and time alignment, level matching, crossfading attacks and sustains, filtering, looping, resampling and compression. The firmware embeds the processed bank in [assets.h](https://github.com/lelacnoir-lab/GESTURE/blob/main/firmware/assets.h).
 
 ## Scope
 
 This is a section-level record from the preparation scripts and retained notices. It is not a take-by-take inventory. The software license does not override the recording licenses. No endorsement by the original authors is implied.
 
-Before public distribution, verify the remaining take-level provenance and the permission to distribute the playable bank under Sampling Plus. Include these credits and the applicable notices with public source and installer packages. The archived 1.7.5 English ZIP predates this document.
+For the embedded bank, see assets.h in Source-EN.zip. Please retain these credits and the linked license notices when sharing the package.
