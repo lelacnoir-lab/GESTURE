@@ -4,10 +4,10 @@
 
 <h1 align="center">GESTURE</h1>
 <p align="center"><strong>Orchestral Phrase Synthesizer for the M-VAVE FM-1</strong><br>
-English edition · Firmware 2.1</p>
+English edition · Firmware 2.1.1</p>
 
 <p align="center">
-  <a href="releases/GESTURE-2.1-English.zip"><strong>Download the English ZIP</strong></a> ·
+  <a href="releases/GESTURE-2.1.1-English.zip"><strong>Download the English ZIP</strong></a> ·
   <a href="docs/Guide.txt">Installation guide</a> ·
   <a href="docs/Phrases.csv">Phrase library</a> ·
   <a href="SCREENS.md">FM-1 &amp; editor gallery</a>
@@ -193,7 +193,7 @@ MIDI channel 10 reserves notes 36 and 37 for the pads. Use a different channel f
 
 **Custom firmware for the M-VAVE FM-1 only.** Back up your settings and keep a working installer for your current firmware. Turn MASTER down before using headphones.
 
-1. Download the [English package](releases/GESTURE-2.1-English.zip) and extract it.
+1. Download the [English package](releases/GESTURE-2.1.1-English.zip) and extract it.
 2. Read [the installation guide](docs/Guide.txt). Close other MIDI applications and connect the FM-1 directly with a USB data cable.
 3. Open **Install GESTURE.html** in Chrome or Edge. Allow MIDI and SysEx access. Confirm only when ready to replace the current firmware.
 4. Keep power and USB connected until installation and restart finish.
@@ -207,8 +207,8 @@ The build script expects the external Jieli PI32V2 Linux toolchain archive at `/
 
 **English ZIP · SHA-256**
 
-`d548683be03999c37c0f674b8d93e7e9156834a54160f6a59c51476fce6d5b22`
+`1b0a2d5718471f2e7eaa0902d9cf55365594f1d15b1acf5c71071b67b7294f6e`
 
-Tested on the M-VAVE FM-1. Sample credits are included in both the English download and its source archive.
+Version 2.1 was tested on the M-VAVE FM-1. Version 2.1.1 changes only the USB firmware identity to FM-1_947211 and has not yet been tested on hardware. Sample credits are included in both the English download and its source archive.
 
 </details>

@@ -10,7 +10,7 @@
 #include "src/bootguard.h"
 #define RING_PUBLISH() __asm__ volatile("csync" ::: "memory")
 #define FELUCCA_OTA 1
-#define FELUCCA_ID "FM-1_933"
+#define FELUCCA_ID "FM-1_947211"
 #define FELUCCA_UAC 1
 #define FELUCCA_UAC_48K 0
 #define HALF_FRAMES 256u

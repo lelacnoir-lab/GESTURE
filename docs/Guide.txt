@@ -1,4 +1,4 @@
-GESTURE 2.1 | PIZZICATO EDITION
+GESTURE 2.1.1 | PIZZICATO EDITION
 
 Installation resets all 129 scores. Save custom work before installing.
 
