@@ -17,6 +17,10 @@ English edition · Firmware 2.1.1</p>
 
 Hold a chord and listen to the cellos and double basses establish the pulse. Turn one knob to add offbeats, then syncopation, then triplets. Raise the modulation wheel and hear the upper strings, horn and oboe join in. Change chords mid-fill and the orchestra follows your hands.
 
+<p align="center">
+  <a href="media/gesture-live-guide-en.png"><img src="media/gesture-live-guide-en.png" width="680" alt="GESTURE live guide. Choose a phrase on HOME 1, play a chord, tap OCT− or OCT+ for octave doubling or hold for fills. Use HOME 2 K4 or the modulation wheel to add sections. Press REC for Chord Hold."></a>
+</p>
+
 **129 written phrases · 6 sampled sections · 14 voices · Chords of up to 5 notes**
 
 <p align="center">
