@@ -1,5 +1,7 @@
 # GESTURE 2.1 · Screen gallery
 
+These 2.1 screenshots show the original numbers. For 2.1.2, see the [current phrase list](docs/Phrases.csv) and [numbering guide](docs/Numbering.csv).
+
 [Back to the performance guide](README.md)
 
 ## FM-1

@@ -1,18 +1,20 @@
-GESTURE 2.1.1 | PIZZICATO EDITION
+Before upgrading from 2.1.x, connect the included editor and use Back up FM-1 scores. Confirm the JSON download. After installing, reconnect and use Restore imported scores. Choose the JSON file and select each requested number on the FM-1 before confirming. The editor restores imported scores one at a time. SAVE and MIDI IDs stay unchanged. Display numbers follow SELECT.
+
+GESTURE 2.1.2 | PIZZICATO EDITION
 
 Installation resets all 129 scores. Save custom work before installing.
 
 PIZZICATO LEVEL
-Select 110, Movement 3. Open ENV page 2 and turn K3. Compare 0% (mute), 100% (default) and 200% (boost). This global setting follows phrase changes and resets on restart. In the web editor look for Pizzicato Level under Effects.
+Select 102, Movement 3. Open ENV page 2 and turn K3. Compare 0% (mute), 100% (default) and 200% (boost). This global setting follows phrase changes and resets on restart. In the web editor look for Pizzicato Level under Effects.
 
 MOTION QUICK TEST
-Select 129 Momentum. Set internal tempo to 96 BPM. Hold an A minor chord for at least 10 seconds.
+Select 121 Momentum. Set internal tempo to 96 BPM. Hold an A minor chord for at least 10 seconds.
 Press LFO. Set K1 Rise, K2 1 bar, K3 Movement 3, K4 15%. Watch Original, Movement 1, Movement 2 and Movement 3 on LFO or HOME 2. Listen for cello accents and bass responses. Try Fall, Wave and Random. Slot 130 is free play without Motion.
 In Orchestra, set Motion and click Play on FM-1. The hardware status line follows the active movement. While previewing, change the settings from either side. Motion controls are live and are not written into the score.
-Compare 110 and Deep Space. Check USB audio, sustained chords and fills before using this build on stage.
+Compare 102 and Deep Space. Check USB audio, sustained chords and fills before using this build on stage.
 
 Use the editor included here with this build. The bank layout differs from the original 2.0.2.
-Select Momentum in the family menu. SELECT cycles through 129, 026, 027, 029, 034, 064, 065, 090 and 092, then 130 Held Chord in Free Play.
+Select Momentum in the family menu. SELECT cycles through 121 through 129, then 130 Held Chord in Free Play.
 In the editor choose Originals 2.0.2 from the Family menu to hear the eight previous presets. Restore Original GESTURE restores the 2.1 factory scores.
 USB connection test
 Installing this build resets all 129 scores. Save custom work before installing.
@@ -26,10 +28,10 @@ GESTURE 2.1 English
 Orchestral Phrase Synthesizer for M-VAVE FM-1
 
 IMPORT PLAYBACK UPDATE
-This installer resets the 129 scores. Save your edited scores in the editor before installing. To repeat the test, choose slot 35 on the FM-1 and send SCI-FI / Deep Space again. Select 36 and check the title at 35. Return to 35, play a chord and tap OCT- or OCT+ to change the doubling. Hold either key for 400 ms for a fill. Change chords while holding it, then release. For Motion, try Rise with one bar per step, depth 3 and Layers at 114. The editor uses the same 2.0 transfer protocol.
+This installer resets the 129 scores. Save your edited scores in the editor before installing. To repeat the test, choose slot 031 on the FM-1 and send SCI-FI / Deep Space again. Select 032 and check the title at 031. Return to 031, play a chord and tap OCT- or OCT+ to change the doubling. Hold either key for 400 ms for a fill. Change chords while holding it, then release. For Motion, try Rise with one bar per step, depth 3 and Layers at 114. The editor uses the same 2.0 transfer protocol.
 
 BANK MANAGER TEST BUILD
-This build has been tested offline only. Installing or reinstalling it initializes the 129 factory scores. Keep copies of your work in the editor. Do not rely on the FM-1 as your only backup.
+Installing or reinstalling it initializes the 129 factory scores. Keep copies of your work in the editor. Do not rely on the FM-1 as your only backup.
 
 BEFORE YOU INSTALL
 This is custom firmware for the M-VAVE FM-1 only. Installation replaces the current firmware. Back up your settings and keep a working installer for your current firmware. Other firmware may overwrite saved data. Recovery may require a hardware programmer if installation fails. The software is provided without warranty.
@@ -41,7 +43,7 @@ This is custom firmware for the M-VAVE FM-1 only. Installation replaces the curr
 5. If interrupted, keep the installer log. Resume with the same package if the loader allows it. To switch later, release all notes, wait for any save to finish, close this installer and open the installer for the desired firmware.
 
 FIRST PERFORMANCE
-Start on 110 Last Hurdle or 121 Calm Horizon. Play a note or hold a chord of up to five notes. Raise MASTER slowly.
+Start on 102 Last Hurdle or 113 Calm Horizon. Play a note or hold a chord of up to five notes. Raise MASTER slowly.
 HOME 1 shows the phrase, meter and pulse. SELECT scrolls through all 129 phrases and slot 130 Held Chord. ALGORITHM selects a family. Press HOME again for Orchestra.
 
 HOME 2
@@ -59,7 +61,7 @@ EDIT opens the mixer. K1 selects a section, K2 sets level, K3 sets reverb send a
 Tap SAVE and wait for confirmation. Hold SAVE for two seconds and follow the prompt to reset the selected phrase's FX. Release notes before saving.
 
 MOTION
-Press LFO. Turn K1 to select Off, Rise, Fall, Wave or Random. K2 sets the time per step from half a bar to eight bars. K3 sets the highest movement (1 to 3). K4 smooths changes in the added notes. Try phrase 110 at 96 BPM, Wave, 2 bars, depth 3, Smooth 35%. Change chords while playing. Turn HOME 2 K1 to resume manual control. Motion is a live setting and starts off after power-up. Held Chord stays unsequenced.
+Press LFO. Turn K1 to select Off, Rise, Fall, Wave or Random. K2 sets the time per step from half a bar to eight bars. K3 sets the highest movement (1 to 3). K4 smooths changes in the added notes. Try phrase 102 at 96 BPM, Wave, 2 bars, depth 3, Smooth 35%. Change chords while playing. Turn HOME 2 K1 to resume manual control. Motion is a live setting and starts off after power-up. Held Chord stays unsequenced.
 
 LAYERS
 For the 129 phrases, raise Layers from the low strings to bring in violas above 8, horn above 36, violins above 76 and oboe above 101. Which notes enter depends on the score and mix.
@@ -71,11 +73,11 @@ STEREO DELAY
 Press FX until page 8/8. K1 sets Mix, K2 selects the beat division, K3 sets Feedback and K4 sets Width. The effect follows the tempo. Start with 40%, dotted eighth (1/8 D), 48% and 78%. Set Mix to zero to bypass the delay. Older settings start with Mix at zero. Delay settings apply across sections on the FM-1.
 
 BANK MANAGER
-After the FM-1 restarts, close the installer. Select 35 on the FM-1. Set internal tempo to 96 BPM and disable Hold. Open GESTURE-Web-Editor.html in Chrome or Edge and allow Web MIDI with SysEx. Click Connect to my FM-1. The output comes from the FM-1 while connected. Use MIDI channel 1 or Omni.
+After the FM-1 restarts, close the installer. Select 031 on the FM-1. Set internal tempo to 96 BPM and disable Hold. Open GESTURE-Web-Editor.html in Chrome or Edge and allow Web MIDI with SysEx. Click Connect to my FM-1. The output comes from the FM-1 while connected. Use MIDI channel 1 or Omni.
 
 1. Choose SCI-FI and Deep Space. Click Play on FM-1 and try different chords. This step uses temporary memory.
 2. Stop, release all notes and wait for silence. Click Send to FM-1. Check the destination number and both titles before confirming. Do not use the controls or disconnect until the readback is verified.
-3. Try another slot and return to 110. After verification, power cycle to check persistence. The saved score follows played chords. It keeps the destination family. This transfers a score, not a complete mix or a recording.
+3. Try another slot and return to 102. After verification, power cycle to check persistence. The saved score follows played chords. It keeps the destination family. This transfers a score, not a complete mix or a recording.
 4. Restore Original Phrase resets just the selected score. Restore Original GESTURE replaces all 129 scores in five groups. If interrupted during a full restore, reconnect and run that restore again. Slot 130 stays outside the bank.
 5. If a group is full, select another destination or a shorter score. If verification fails, reconnect and check the slot before retrying. Close the editor before using any installer.
 

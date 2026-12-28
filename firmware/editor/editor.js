@@ -17,7 +17,7 @@ function syncPizz(v){
  let el=$('pizz204')
  if(el){el.value=pizzGlobal;el.parentElement.querySelector('output').value=pizzGlobal+'%';paint(el)}
 }
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(n).padStart(3,'0'),get=n=>state.p[n],opt=(a,v)=>a.map((n,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+n+'</option>').join('')
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),digits212=n=>String(n).padStart(3,'0'),fmt=n=>digits212(momentumOrder.indexOf(+n)+1),get=n=>state.p[n],opt=(a,v)=>a.map((n,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+n+'</option>').join('')
 function toast(t){$('toast').textContent=t;$('toast').className='on';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').className='',2600)}
 function change(){if($('scoreSave'))$('scoreSave').textContent="Save •";dirty=true;memory[slot()]=state;$('save').innerHTML=icon('save')+(user?(user.key.startsWith('draft-')?'Save as…':'Save phrase •'):'Save mix •')}
 function mix(){names.forEach((_,i)=>w.par(10+i,muted.has(i)||solo.size&&!solo.has(i)?0:get(10+i)))}
@@ -52,7 +52,7 @@ function load(n,reset=false,item=null){window.fm20?.release();scoreVersions=null
  for(const name of new Set(momentumOrder.map(n=>songs[n][1]).concat(collections.map(x=>x[0]),items.length||user&&!user.family?['User Library']:[])))fam.add(new Option(name,name,false,name===current))
  fam.onchange=()=>{const b=collections.findIndex(x=>x[0]===fam.value);if(b>=0)return chooseBank(b,0,false);if(fam.value==='User Library'){if(items.length)load(items[0].id,false,items[0]);return}
  load(momentumOrder.find(n=>songs[n][1]===fam.value))}
- $('family').innerHTML='<b>'+fmt(user?.family?user.index+1:id)+'</b>'
+ $('family').innerHTML='<b>'+(user?.family?digits212(user.index+1):fmt(id))+'</b>'
  const label=document.createElement('label')
  label.className='quick'
  label.innerHTML='Family · '+safeText(current)+icon('down')
@@ -394,7 +394,7 @@ function library(){
 function factoryList(){return panel('Library','<small>129 phrases + Held Chord</small>','<div class="tools"><input type="search" id="search" placeholder="Search title or number" oninput="filter=this.value;list()"><select aria-label="Family" id="filter" onchange="family=this.value;list()"><option value="">All families</option>'+[...new Set(songs.slice(1).map(s=>s[1]))].map(f=>'<option>'+f+'</option>').join('')+'</select></div><div class="tools" id="scope"></div><div class="library" id="cards"></div>')}
 function list(){if(userView)return showUsers();$('filter').value=family;$('search').value=filter
  $('scope').innerHTML=['All','Favorites','Saved'].map(t=>'<button class="tab '+(t===scope?'active':'')+'" onclick="scope=\''+t+'\';list()">'+t+'</button>').join('')+'<span class="spacer"></span><button class="outline" onclick="exportMix()">Export mix</button><button class="outline" onclick="$(\'file\').click()">Import mix</button>'
- $('cards').innerHTML=songs.map((s,n)=>!n||family&&s[1]!==family||!(fmt(n)+' '+s[0]).toLowerCase().includes(filter.toLowerCase())||scope==='Favorites'&&!fav.has(n)||scope==='Saved'&&!saved['p204-'+n]?'':'<div class="tile '+(n===id?'sel':'')+'"><button onclick="page=0;load('+n+');window.scrollTo(0,0)"><small>'+fmt(n)+' · '+s[1]+'</small>'+s[0]+'</button><button aria-label="Favorite '+n+'" class="'+(fav.has(n)?'active':'')+'" onclick="favorite('+n+')">'+icon('star',fav.has(n))+'</button></div>').join('')||'<p class="muted">No matching phrases.</p>'}
+ $('cards').innerHTML=momentumOrder.map(n=>songs[n]).map((s,i)=>[s,momentumOrder[i]]).map(([s,n])=>!n||family&&s[1]!==family||!(fmt(n)+' '+s[0]).toLowerCase().includes(filter.toLowerCase())||scope==='Favorites'&&!fav.has(n)||scope==='Saved'&&!saved['p204-'+n]?'':'<div class="tile '+(n===id?'sel':'')+'"><button onclick="page=0;load('+n+');window.scrollTo(0,0)"><small>'+fmt(n)+' · '+s[1]+'</small>'+s[0]+'</button><button aria-label="Favorite '+n+'" class="'+(fav.has(n)?'active':'')+'" onclick="favorite('+n+')">'+icon('star',fav.has(n))+'</button></div>').join('')||'<p class="muted">No matching phrases.</p>'}
 function exportMix(){let a=document.createElement('a');a.download='GESTURE-'+fmt(id)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({id,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('file').onchange=async e=>{try{let {id:n,state:s}=JSON.parse(await e.target.files[0].text());if(!Number.isInteger(n)||!songs[n]||!Object.hasOwn(chords,s.chord)||!s.edits||!s.p)throw 1
  migrateDelay(s.p)

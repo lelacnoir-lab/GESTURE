@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GESTURE 2.1 Pizzicato • Orchestra Editor</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GESTURE 2.1.2 Pizzicato • Orchestra Editor</title><link rel="stylesheet" href="style.css">
 <body><header><div class="top wrap"><div class="brand"><svg viewBox="0 0 42 42" width="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 30Q12 10 14 29T25 19T34 13M4 35 37 4M13 21l3-10m4 7 3-14m5 21 3-8"/></svg>GESTURE</div><div class="divider"></div><span class="product">FM-1 Editor</span><span class="spacer"></span><small class="badge" title="Local audio simulation. No hardware connected."><i></i>Local preview</small><button id="save" class="outline"></button></div><nav class="wrap" id="nav"></nav></header>
 <main class="wrap"><section class="hero"><div class="cover"><div class="art"></div><div class="heroInfo"><div class="eyebrow" id="family"></div><div class="titleRow"><label id="browse" title="Select phrase"></label><button id="star" aria-label="Favorite"></button></div><div id="info"></div></div><div class="arrows"><button id="prev" title="Previous phrase"></button><button id="next" title="Next phrase"></button></div></div>
 <div class="transport"><button id="play" class="gold" aria-label="Play"></button><button id="stop" aria-label="Stop"></button><button id="loop" class="active" aria-label="Loop"></button><div class="divider"></div><div class="tempo"><button id="minus" aria-label="Slower">−</button><input id="tempo" type="number" aria-label="Tempo" min="40" max="220" value="96"><small>BPM</small><button id="plus" aria-label="Faster">+</button></div><div class="divider"></div><label class="chord"><span id="chIcon"></span><select id="chord" aria-label="Preview chord"></select></label><div class="spacer"></div><div class="volume"><button id="speaker" aria-label="Mute"></button><input type="range" min="0" max="100" value="63" id="vol" aria-label="Master volume"></div></div></section>
-<div id="work"></div><footer>GESTURE &nbsp; / &nbsp; 2.1 Pizzicato EN <span>Browser audio · Local saves</span></footer></main>
+<div id="work"></div><footer>GESTURE &nbsp; / &nbsp; 2.1.2 Pizzicato EN <span>Browser audio · Local saves</span></footer></main>
 <div id="toast" role="status"></div><input type="file" id="file" accept=".json" hidden>
 <script src="phrases.js"></script><script src="editor.js"></script><script>(()=>{
 function pack(a){
@@ -65,7 +65,7 @@ function record20(slot,title,len,bar,frames){
 const panel20=document.createElement('section')
 panel20.className='panel hardware20'
 panel20.style.cssText='margin:12px auto;padding:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px'
-panel20.innerHTML='<strong>Bank Manager · 2.1</strong><button class="gold">Connect to my FM-1</button><button>Play on FM-1</button><button>Send to FM-1</button><button>Restore Original Phrase</button><button>Restore Original GESTURE</button><small role="status" style="flex-basis:100%"></small>'
+panel20.innerHTML='<strong>Bank Manager · 2.1.2</strong><button class="gold">Connect to my FM-1</button><button>Play on FM-1</button><button>Send to FM-1</button><button>Restore Original Phrase</button><button>Restore Original GESTURE</button><small role="status" style="flex-basis:100%"></small>'
 document.querySelector('main').prepend(panel20)
 const css20=document.createElement('style')
 css20.textContent='.hardware20 strong{letter-spacing:.08em;color:#a6e5ff;margin-right:auto}.hardware20 button{font-size:13px;padding:8px 12px}.hardware20 button:last-of-type{background:transparent;border-color:#41617a}.hardware20 button:disabled{opacity:.5}.hardware20 small{color:#98cbe4;letter-spacing:.025em}.hardware20{background:linear-gradient(105deg,#0d263d,#081323);border:1px solid #264a69;border-radius:14px}.hardware20 button:focus-visible{outline:2px solid #8ce2ff}'
@@ -104,7 +104,7 @@ async function send(op,i=0,d=[]){
 }
 async function query(){
  sid=sid%127+1
- const b=await send(5);if(b.length!==12)throw Error("Use the matching GESTURE 2.1 firmware for this editor.")
+ const b=await send(5);if(b.length!==12)throw Error("Use the matching GESTURE 2.1.2 firmware for this editor.")
  if(b[0]!==20)throw Error('Requires GESTURE 2.0')
  active=!!b[3];return b[1]+128*b[2]
 }
@@ -121,7 +121,7 @@ async function readGroup(k){
 function name20(r){return r[5]?String.fromCharCode(...r.slice(16,40)).split('\0')[0]:songs[r[0]][0]}
 async function status20(){
  slot=await query()
- label.textContent='FM-1 · '+slot+' · '+(slot===130?'Held Chord':name20((await readGroup(groups20[slot-1])).rows.find(r=>r[0]===slot)))+' · Hardware audio'
+ label.textContent='FM-1 · '+fmt(slot)+' · '+(slot===130?'Held Chord':name20((await readGroup(groups20[slot-1])).rows.find(r=>r[0]===slot)))+' · Hardware audio'
 }
 let bankMidi
 async function closeBankPorts(){
@@ -195,14 +195,71 @@ async function replace20(mode){
   const k=groups20[target-1],{rows,rev}=await readGroup(k),i=rows.findIndex(r=>r[0]===target)
   const r=mode?factory20[k].find(r=>r[0]===target):(await score(target)).r
   const proposed=rows.slice();proposed[i]=r;sector(k,rev+1,proposed)
-  if(!confirm('Replace FM-1 slot '+target+' · '+name20(rows[i])+' with '+name20(r)+'?'))return
+  if(!confirm('Replace FM-1 slot '+fmt(target)+' · '+name20(rows[i])+' with '+name20(r)+'?'))return
   if(await query()!==target)throw Error('Selection changed. Please confirm again.')
-  rows[i]=r;label.textContent='Writing and verifying slot '+target
+  rows[i]=r;label.textContent='Writing and verifying slot '+fmt(target)
   await writeGroup(k,target,rev,rows)
  }
  await status20();label.textContent+=' · Verified'
 }
 buttons.forEach((b,i)=>b.onclick=()=>run([connect,preview20,()=>replace20(0),()=>replace20(1),()=>replace20(2)][i]))
+
+function bankRows212(groups){
+ if(!Array.isArray(groups)||groups.length!==5)throw Error('Invalid GESTURE backup')
+ return groups.map((a,k)=>{
+  if(!Array.isArray(a)||a.length!==4096||a.some(x=>!Number.isInteger(x)||x<0||x>255))throw Error('Invalid group')
+  const b=Uint8Array.from(a),d=new DataView(b.buffer)
+  if(b[0]!==k||b[1]!==20||d.getUint16(2,true)>4080||d.getUint32(12,true)!==crc(b.slice(0,12))||d.getUint32(8,true)!==crc(b.slice(16)))throw Error('Damaged backup')
+  const rows=unpack(b)
+  if(rows.length!==factory20[k].length||rows.some((r,i)=>r[0]!==factory20[k][i][0]||r.length<16))throw Error('Wrong bank layout')
+  sector(k,1,rows)
+  return rows
+ })
+}
+async function backup212(){
+ if(playing||active)throw Error('Stop playback first')
+ const groups=[]
+ for(let k=0;k<5;k++){label.textContent='Reading scores '+(k+1)+'/5';groups.push(Array.from((await readGroup(k)).b))}
+ bankRows212(groups)
+ const a=document.createElement('a')
+ a.download='GESTURE-2.1-scores-'+Date.now()+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({gestureScores21:groups})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ label.textContent='129 scores verified. Check your Downloads before installing.'
+}
+async function restore212(file){
+ if(playing||active||!online)throw Error('Connect and stop playback first')
+ if(file.size>150000)throw Error('Invalid file')
+ const rows=bankRows212(JSON.parse(await file.text()).gestureScores21)
+ await query()
+ const pending=[]
+ for(let k=0;k<5;k++){
+  const old=await readGroup(k)
+  rows[k].forEach((r,i)=>{
+   if(r[5]&&JSON.stringify(old.rows[i])!==JSON.stringify(r))pending.push(r)
+  })
+ }
+ pending.sort((a,b)=>+fmt(a[0])-fmt(b[0]))
+ while(pending.length){
+  const r=pending[0],target=r[0],k=groups20[target-1]
+  if(!confirm('Select '+fmt(target)+' on the FM-1 to restore '+name20(r)+' ('+pending.length+' remaining). Release all keys, then click OK. Cancel to pause.')){label.textContent='Paused. Reopen the backup to resume.';return}
+  if(await query()!==target)throw Error('Select '+fmt(target)+' on the FM-1, then reopen the backup.')
+  const old=await readGroup(k),i=old.rows.findIndex(v=>v[0]===target)
+  if(i<0)throw Error('Unknown score')
+  if(old.rows[i][5]&&!confirm('Overwrite '+name20(old.rows[i])+' with '+name20(r)+'?'))throw Error('Canceled')
+  old.rows[i]=r
+  label.textContent='Restoring '+fmt(target)
+  await writeGroup(k,target,old.rev,old.rows)
+  pending.shift()
+ }
+ await status20();label.textContent+=' · Imported scores verified'
+}
+for(const [title,action] of [['Back up FM-1 scores',()=>run(backup212)],['Restore imported scores',()=>{
+ const input=document.createElement('input');input.type='file';input.accept='.json'
+ input.onchange=()=>{if(input.files[0])run(()=>restore212(input.files[0]))};input.click()
+}]]){
+ const btn=document.createElement('button');btn.textContent=title;btn.onclick=action;btn.disabled=true;buttons.push(btn);panel20.appendChild(btn)
+}
 
 const motionText=document.createElement('small')
 motionText.style.cssText='color:#91defb;flex-basis:100%'
@@ -237,6 +294,6 @@ function poll203(){
 if(typeof window.setInterval==='function')window.setInterval(poll203,180)
 window.fm20={pizz:v=>{if(online)pizzPending=v},motion:m=>{if(online)motionPending=m.slice()},get live(){return online&&playing&&active?motionNow:null},get connected(){return online},save:()=>run(()=>replace20(0)),strike:strike20,release,play:()=>run(preview20)}
 window.addEventListener('pagehide',release)
-refresh();label.textContent='Browser audio · Connect GESTURE 2.1 for hardware playback'
+refresh();label.textContent='Browser audio · Connect GESTURE 2.1.2 for hardware playback'
 
 })()</script></body></html>

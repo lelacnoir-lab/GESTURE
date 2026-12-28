@@ -4,10 +4,10 @@
 
 <h1 align="center">GESTURE</h1>
 <p align="center"><strong>Orchestral Phrase Synthesizer for the M-VAVE FM-1</strong><br>
-English edition · Firmware 2.1.1</p>
+English edition · Firmware 2.1.2</p>
 
 <p align="center">
-  <a href="releases/GESTURE-2.1.1-English.zip"><strong>Download the English ZIP</strong></a> ·
+  <a href="releases/GESTURE-2.1.2-English.zip"><strong>Download the English ZIP</strong></a> ·
   <a href="docs/Guide.txt">Installation guide</a> ·
   <a href="docs/Phrases.csv">Phrase library</a> ·
   <a href="SCREENS.md">FM-1 &amp; editor gallery</a>
@@ -33,7 +33,9 @@ Hold a chord and listen to the cellos and double basses establish the pulse. Tur
 
 ## From one chord to a full arrangement
 
-Try **129 · Momentum** at 96 BPM. Hold A minor and let the low strings establish the rhythm. Set MOTION to Rise, one bar per step, with a depth of three. Change to F major as the next movement comes in. Push the modulation wheel to bring in the winds, then hold OCT+ for a rising fill. Release it and the pulse carries on.
+**New in 2.1.2** · SELECT now counts from 001 to 130 in the same order on the FM-1 and in the web editor. Momentum occupies 121–129. Held Chord stays at 130. The 2.1 screenshots show the earlier numbers. [Find your old favourites](docs/Numbering.csv).
+
+Try **121 · Momentum** at 96 BPM. Hold A minor and let the low strings establish the rhythm. Set MOTION to Rise, one bar per step, with a depth of three. Change to F major as the next movement comes in. Push the modulation wheel to bring in the winds, then hold OCT+ for a rising fill. Release it and the pulse carries on.
 
 <p align="center">
 <img src="media/2.1/fm40.png" width="30%" alt="MOTION on the LFO button">
@@ -105,7 +107,7 @@ Save a copy to **User Library**. Solo a section in **Mixer**, adjust its stereo 
 | K3 · Density | Thin out the accompaniment or add attacks at the same BPM |
 | K4 · Layers | Bring in more sections and shape expression, also controlled by the modulation wheel |
 
-**Start with 110 · Last Hurdle** at 96 BPM. Set Layers to zero and hold A minor. Move K1 from Original to Movement 3. Raise Layers gradually, hold OCT+ and change to F major. Release OCT+ with the new chord still down. The main phrase is already in time.
+**Start with 102 · Last Hurdle** at 96 BPM. Set Layers to zero and hold A minor. Move K1 from Original to Movement 3. Raise Layers gradually, hold OCT+ and change to F major. Release OCT+ with the new chord still down. The main phrase is already in time.
 
 | Gesture | Result |
 | --- | --- |
@@ -168,9 +170,9 @@ The library spans **120 phrases in 4/4, eight in 3/4 and one in 7/8**. Browse Dr
 
 | Phrase | Try this |
 | --- | --- |
-| 108 · Chase in 7/8 | Follow the seven beat lights before adding syncopation |
-| 111 · Pizz Waltz | Keep Layers low and listen for the first beat of each bar |
-| 121 · Calm Horizon | Start with Dream and bring in the winds slowly |
+| 100 · Chase in 7/8 | Follow the seven beat lights before adding syncopation |
+| 103 · Pizz Waltz | Keep Layers low and listen for the first beat of each bar |
+| 113 · Calm Horizon | Start with Dream and bring in the winds slowly |
 
 ## MIDI and USB audio
 
@@ -193,11 +195,11 @@ MIDI channel 10 reserves notes 36 and 37 for the pads. Use a different channel f
 
 ## Install the English edition
 
-**Installation resets all 129 scores. Save your custom phrases first.**
+**Installation resets all 129 scores.** Before upgrading from 2.1.x, connect the new editor and click **Back up FM-1 scores**. Check that the JSON file downloaded, then disconnect and close the editor. After installation, reconnect and choose **Restore imported scores**. Select each requested phrase on the FM-1 and confirm. Saved settings keep their original internal IDs.
 
 **Custom firmware for the M-VAVE FM-1 only.** Back up your settings and keep a working installer for your current firmware. Turn MASTER down before using headphones.
 
-1. Download the [English package](releases/GESTURE-2.1.1-English.zip) and extract it.
+1. Download the [English package](releases/GESTURE-2.1.2-English.zip) and extract it.
 2. Read [the installation guide](docs/Guide.txt). Close other MIDI applications and connect the FM-1 directly with a USB data cable.
 3. Open **Install GESTURE.html** in Chrome or Edge. Allow MIDI and SysEx access. Confirm only when ready to replace the current firmware.
 4. Keep power and USB connected until installation and restart finish.
@@ -211,8 +213,8 @@ The build script expects the external Jieli PI32V2 Linux toolchain archive at `/
 
 **English ZIP · SHA-256**
 
-`1b0a2d5718471f2e7eaa0902d9cf55365594f1d15b1acf5c71071b67b7294f6e`
+`e54b83274df70e4c84dd9a0e71348dbf318872157d496e3ef711c1dd6e4cc49a`
 
-Version 2.1 was tested on the M-VAVE FM-1. Version 2.1.1 changes only the USB firmware identity to FM-1_947211 and has not yet been tested on hardware. Sample credits are included in both the English download and its source archive.
+The USB identity remains FM-1_947211. [Previous release 2.1.1](https://github.com/lelacnoir-lab/GESTURE/releases/tag/v2.1.1) remains available. Sample credits are included in both the English download and its source archive.
 
 </details>

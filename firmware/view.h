@@ -18,7 +18,7 @@ static void text(const char *s){
  if(c>=32)ch(c);
  }}
 static void num(int n){if(n<0){ch('-');n=-n;}if(n>=10)num(n/10);ch('0'+n%10);}
-static void ident(int n){if(n<100)ch('0');if(n<10)ch('0');num(n);}
+static void ident(int n){n=indexM(n)+1;if(n<100)ch('0');if(n<10)ch('0');num(n);}
 static void display_value(int n){
  if(n==PZLEV){num(pizzLevel);ch('%');return;}if(n==MM){text(phrase==130?"Off":(const char*[]){"Off","Rise","Fall","Wave","Random"}[moMode]);return;}
  if(n==MS){text((const char*[]){"1/2 bar","1 bar","2 bars","4 bars","8 bars"}[moSpeed]);return;}
